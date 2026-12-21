@@ -22,7 +22,12 @@
         <button class="search-trigger" type="button" aria-label="検索を開く">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
         </button>
-        <a href="#" aria-label="Login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/></svg></a>
+        <a href="#" class="login-trigger" aria-label="Login">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="7.5" r="3.5"/>
+    <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+  </svg>
+</a>
         <a href="#" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg></a>
       </div>
     </div>
@@ -53,13 +58,13 @@
               <path d="m16 16 5 5"/>
             </svg>
           </button>
-
-          <a href="#" aria-label="Login">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="7.5" r="3.5"/>
-              <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
-            </svg>
-          </a>
+          
+<a href="#" class="login-trigger" aria-label="Login">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="7.5" r="3.5"/>
+    <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+  </svg>
+</a>
 
           <a href="#" aria-label="Cart">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -117,6 +122,44 @@
               <label class="menu-sub-link man-filter-option"><input type="checkbox" value="SHOES"><span>SHOES</span></label>
               <label class="menu-sub-link man-filter-option"><input type="checkbox" value="BAGS"><span>BAGS</span></label>
               <label class="menu-sub-link man-filter-option"><input type="checkbox" value="ACCESSORIES"><span>ACCESSORIES</span></label>
+            </div>
+          </div>
+
+          <div class="menu-group man-filter-group">
+            <button class="menu-row menu-expand" type="button" aria-expanded="false">
+              <span class="menu-dot"></span><span class="menu-label">SLEEVE TYPE</span><span class="menu-arrow"></span>
+            </button>
+            <div class="menu-subnav man-filter-options" data-filter-group="sleeve">
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="ノースリーブ"><span>ノースリーブ</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="半袖"><span>半袖</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="長袖"><span>長袖</span></label>
+            </div>
+          </div>
+
+          <div class="menu-group man-filter-group">
+            <button class="menu-row menu-expand" type="button" aria-expanded="false">
+              <span class="menu-dot"></span><span class="menu-label">COLOR</span><span class="menu-arrow"></span>
+            </button>
+            <div class="menu-subnav man-filter-options" data-filter-group="color">
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ホワイト"><span><span class="man-color-swatch" style="--swatch:#ffffff;--swatch-border:#bdbdbd" aria-hidden="true"></span>ホワイト</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ブラック"><span><span class="man-color-swatch" style="--swatch:#171717;--swatch-border:#171717" aria-hidden="true"></span>ブラック</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="グレー"><span><span class="man-color-swatch" style="--swatch:#929292;--swatch-border:#929292" aria-hidden="true"></span>グレー</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ブラウン"><span><span class="man-color-swatch" style="--swatch:#795548;--swatch-border:#795548" aria-hidden="true"></span>ブラウン</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ベージュ"><span><span class="man-color-swatch" style="--swatch:#d8c2a0;--swatch-border:#d8c2a0" aria-hidden="true"></span>ベージュ</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="グリーン"><span><span class="man-color-swatch" style="--swatch:#3f7d4a;--swatch-border:#3f7d4a" aria-hidden="true"></span>グリーン</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ブルー"><span><span class="man-color-swatch" style="--swatch:#3978b8;--swatch-border:#3978b8" aria-hidden="true"></span>ブルー</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="パープル"><span><span class="man-color-swatch" style="--swatch:#8064a2;--swatch-border:#8064a2" aria-hidden="true"></span>パープル</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="イエロー"><span><span class="man-color-swatch" style="--swatch:#f2d13d;--swatch-border:#c9aa1c" aria-hidden="true"></span>イエロー</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="レッド"><span><span class="man-color-swatch" style="--swatch:#d83a3a;--swatch-border:#d83a3a" aria-hidden="true"></span>レッド</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="オレンジ"><span><span class="man-color-swatch" style="--swatch:#ed8732;--swatch-border:#ed8732" aria-hidden="true"></span>オレンジ</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ピンク"><span><span class="man-color-swatch" style="--swatch:#e8a8bd;--swatch-border:#d98ba5" aria-hidden="true"></span>ピンク</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ネイビー"><span><span class="man-color-swatch" style="--swatch:#263b63;--swatch-border:#263b63" aria-hidden="true"></span>ネイビー</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="カーキ"><span><span class="man-color-swatch" style="--swatch:#77794b;--swatch-border:#77794b" aria-hidden="true"></span>カーキ</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="バーガンディ"><span><span class="man-color-swatch" style="--swatch:#722f43;--swatch-border:#722f43" aria-hidden="true"></span>バーガンディ</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="シルバー"><span><span class="man-color-swatch" style="--swatch:#c5c8cc;--swatch-border:#aeb2b7" aria-hidden="true"></span>シルバー</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ゴールド"><span><span class="man-color-swatch" style="--swatch:#c6a34a;--swatch-border:#b18b2e" aria-hidden="true"></span>ゴールド</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="クリア"><span><span class="man-color-swatch" style="--swatch:transparent;--swatch-border:#999999" aria-hidden="true"></span>クリア</span></label>
+              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="マルチカラー"><span><span class="man-color-swatch" style="--swatch:conic-gradient(#e44 0 25%, #edc83d 0 50%, #4b8bce 0 75%, #5a9b65 0);--swatch-border:#999999" aria-hidden="true"></span>マルチカラー</span></label>
             </div>
           </div>
 
@@ -356,5 +399,50 @@
 
   </div>
 </div>
+<section class="auth-screen" id="auth-screen" aria-hidden="true" aria-label="ログイン">
+  <div class="auth-screen-inner">
+    <div class="auth-screen-top">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-mode="login">LOGIN</button>
+        <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="signup">SIGN UP</button>
+      </div>
+      <button type="button" class="auth-close" aria-label="ログイン画面を閉じる">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="auth-field auth-name-field" hidden>
+        <label for="auth-name">NAME</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="山田 太郎">
+      </div>
+
+      <div class="auth-field">
+        <label for="auth-email">EMAIL</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com">
+      </div>
+
+      <div class="auth-field">
+        <label for="auth-password">PASSWORD</label>
+        <div class="auth-password-wrap">
+          <input id="auth-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+          <button type="button" class="auth-toggle-pw" aria-label="パスワードを表示">SHOW</button>
+        </div>
+      </div>
+
+      <div class="auth-meta">
+        <label class="auth-remember">
+          <input type="checkbox" id="auth-remember">
+          <span>ログイン状態を保持</span>
+        </label>
+        <button type="button" class="auth-link-btn" id="auth-reset-btn">パスワードをお忘れですか？</button>
+      </div>
+
+      <p class="auth-message" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="auth-submit" id="auth-submit">SIGN IN</button>
+    </form>
+  </div>
+</section>
 </body>
 </html>

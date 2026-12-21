@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY ACCOUNT | SELECT SHOP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" style="font-size:14px;letter-spacing:0.16em;">SELECT SHOP</a>
+      <div class="header-tools">
+        <a href="MAN.html" style="font-size:10px;letter-spacing:0.14em;">MAN</a>
+        <a href="WOMAN.html" style="font-size:10px;letter-spacing:0.14em;">WOMAN</a>
+        <a href="account.html" class="login-trigger" aria-label="Login">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="3.5"/>
+            <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page" id="account-page">
+    <button type="button" class="account-close-btn" id="account-close-btn" aria-label="マイページを閉じる">
+      <span></span><span></span>
+    </button>
+
+    <div class="account-header">
+      <div>
+        <h1>MY ACCOUNT</h1>
+        <p id="account-welcome"></p>
+      </div>
+      <div class="account-header-actions">
+        <button type="button" class="account-logout-btn" id="account-logout-btn">LOG OUT</button>
+      </div>
+    </div>
+    <!-- 以下そのまま -->
+
+    <section class="account-section">
+      <h2 class="account-section-title">PROFILE</h2>
+      <div class="account-profile-grid">
+        <div>
+          <p class="account-profile-label">NAME</p>
+          <p class="account-profile-value" id="account-user-name"></p>
+        </div>
+        <div>
+          <p class="account-profile-label">EMAIL</p>
+          <p class="account-profile-value" id="account-user-email"></p>
+        </div>
+        <div>
+          <p class="account-profile-label">RANK</p>
+          <p class="account-profile-value">MEMBER（試作版）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="account-section">
+      <h2 class="account-section-title">WISHLIST</h2>
+      <div class="product-grid" id="account-wishlist"></div>
+    </section>
+
+    <section class="account-section">
+      <h2 class="account-section-title">RECENTLY VIEWED</h2>
+      <div class="product-grid" id="account-recent"></div>
+    </section>
+
+    <section class="account-section">
+      <h2 class="account-section-title">ORDERS (DEMO)</h2>
+      <div class="account-orders">
+        <div class="account-order-row">
+          <span>2026.11.12</span>
+          <span>#SS-20261112-01 / PRODUCT NAME 01</span>
+          <span>¥12,000</span>
+          <span>発送済み</span>
+        </div>
+        <div class="account-order-row">
+          <span>2026.10.28</span>
+          <span>#SS-20261028-04 / PRODUCT NAME 02</span>
+          <span>¥18,000</span>
+          <span>配達完了</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

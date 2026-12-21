@@ -306,11 +306,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchClose = document.querySelector(".search-close");
   const searchClear = document.querySelector(".search-clear");
   const searchTriggers = document.querySelectorAll(".search-trigger");
-if (
-  searchScreen &&
-  searchInput &&
-  searchResults
-) {
+
+  if (
+    searchScreen &&
+    searchInput &&
+    searchResults
+  ) {
     const products = Array.from(
       document.querySelectorAll(".product-item")
     ).map(item => {
@@ -652,14 +653,10 @@ if (
       overlay.className = "mobile-menu-overlay";
     }
 
-    // overlayをsite-shell内へ移動する。
-    // site-shell自体がz-index: 2のスタッキングコンテキストなので、
-    // body直下に置くとsidebarより手前に重なってしまうため。
     if (siteShell && overlay.parentElement !== siteShell) {
       siteShell.appendChild(overlay);
     }
 
-    // 閉じるボタンを作成
     let closeButton = mobileSidebar.querySelector(".mobile-menu-close");
 
     if (!closeButton) {
@@ -684,7 +681,6 @@ if (
       menuButton.setAttribute("aria-expanded", "false");
     }
 
-    // メニューボタン
     menuButton.addEventListener("click", event => {
       event.stopPropagation();
 
@@ -698,27 +694,23 @@ if (
       }
     });
 
-    // ×ボタンで閉じる
     closeButton.addEventListener("click", event => {
       event.stopPropagation();
       closeMenu();
     });
 
-    // メニュー内のクリックでは閉じない
     mobileSidebar.addEventListener("click", event => {
       event.stopPropagation();
     });
 
-    // 背景クリック時：開いている画面だけを閉じる
-overlay.addEventListener("click", () => {
-  if (document.body.classList.contains("man-filter-open")) {
-    document.body.classList.remove("man-filter-open");
-  } else {
-    closeMenu();
-  }
-});
+    overlay.addEventListener("click", () => {
+      if (document.body.classList.contains("man-filter-open")) {
+        document.body.classList.remove("man-filter-open");
+      } else {
+        closeMenu();
+      }
+    });
 
-    // ESCキーで閉じる
     document.addEventListener("keydown", event => {
       if (
         event.key === "Escape" &&
@@ -729,7 +721,6 @@ overlay.addEventListener("click", () => {
       }
     });
 
-    // PC表示に切り替わったら閉じる
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 768) {
         closeMenu();
@@ -775,21 +766,21 @@ overlay.addEventListener("click", () => {
 
 /* =========================
    MAN FILTER FUNCTION
-   - Brand / Category / Price / Stock
-   - Live hit count / Clear all / Mobile bottom sheet
 ========================= */
 
 document.addEventListener("DOMContentLoaded", () => {
   const filterPanel = document.querySelector(".man-filter-panel");
   if (!filterPanel) return;
-  // FILTER内部をタップしても背景クリック扱いにしない
-filterPanel.addEventListener("click", event => {
-  event.stopPropagation();
-});
+
+  filterPanel.addEventListener("click", event => {
+    event.stopPropagation();
+  });
 
   const productCards = Array.from(document.querySelectorAll(".product-item"));
   const brandChecks = filterPanel.querySelectorAll('[data-filter-group="brand"] input[type="checkbox"]');
   const categoryChecks = filterPanel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
+  const sleeveChecks = filterPanel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
+  const colorChecks = filterPanel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minPrice = document.getElementById("min-price");
   const maxPrice = document.getElementById("max-price");
   const stockOnly = document.getElementById("stock-only");
@@ -808,6 +799,8 @@ filterPanel.addEventListener("click", event => {
     const selectedCategories = Array.from(categoryChecks)
       .filter(check => check.checked)
       .map(check => check.value);
+    const selectedSleeves = Array.from(sleeveChecks).filter(check => check.checked).map(check => check.value);
+    const selectedColors = Array.from(colorChecks).filter(check => check.checked).map(check => check.value);
 
     const min = minPrice && minPrice.value !== "" ? Number(minPrice.value) : 0;
     const max = maxPrice && maxPrice.value !== "" ? Number(maxPrice.value) : Infinity;
@@ -817,14 +810,18 @@ filterPanel.addEventListener("click", event => {
     productCards.forEach(card => {
       const brand = card.dataset.brand || "";
       const category = card.dataset.category || "";
+      const sleeve = card.dataset.sleeve || "";
+      const color = card.dataset.color || "";
       const price = Number(card.dataset.price);
       const inStock = card.dataset.stock === "true";
 
       const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(brand);
       const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(category);
+      const sleeveMatch = selectedSleeves.length === 0 || selectedSleeves.includes(sleeve);
+      const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
       const priceMatch = Number.isFinite(price) && price >= min && price <= max;
       const stockMatch = !onlyInStock || inStock;
-      const show = brandMatch && categoryMatch && priceMatch && stockMatch;
+      const show = brandMatch && categoryMatch && sleeveMatch && colorMatch && priceMatch && stockMatch;
 
       card.classList.toggle("filter-hidden", !show);
       if (show) hits++;
@@ -834,7 +831,6 @@ filterPanel.addEventListener("click", event => {
     if (emptyMessage) emptyMessage.hidden = hits !== 0;
   }
 
-  // 条件を選んでいる間は商品一覧を更新しない。SEARCHでまとめて反映する。
   searchButton?.addEventListener("click", () => {
     applyFilters();
     closeFilterSheet();
@@ -843,12 +839,13 @@ filterPanel.addEventListener("click", event => {
   clearButton?.addEventListener("click", () => {
     brandChecks.forEach(check => check.checked = false);
     categoryChecks.forEach(check => check.checked = false);
+    sleeveChecks.forEach(check => check.checked = false);
+    colorChecks.forEach(check => check.checked = false);
     if (minPrice) minPrice.value = "";
     if (maxPrice) maxPrice.value = "";
     if (stockOnly) stockOnly.checked = false;
   });
 
-  // 絞り込みボトムシートの開閉
   const openFilterSheet = event => {
     event?.stopPropagation();
     document.body.classList.remove("mobile-menu-open");
@@ -876,8 +873,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const chipBar = document.getElementById("man-mobile-active-filters");
   const chipScroll = document.getElementById("man-mobile-chip-scroll");
   if (!panel || !chipBar || !chipScroll) return;
+
   const brands = panel.querySelectorAll('[data-filter-group="brand"] input[type="checkbox"]');
   const categories = panel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
+  const sleeves = panel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
+  const colors = panel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minInput = document.getElementById("min-price");
   const maxInput = document.getElementById("max-price");
   const stock = document.getElementById("stock-only");
@@ -917,6 +917,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     });
+    sleeves.forEach(input => {
+      if (input.checked) {
+        addChip(input.value, () => {
+          input.checked = false;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          renderChips();
+        });
+      }
+    });
+    colors.forEach(input => {
+      if (input.checked) {
+        addChip(input.value, () => {
+          input.checked = false;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          renderChips();
+        });
+      }
+    });
     if (minInput?.value || maxInput?.value) {
       const low = minInput?.value ? `¥${Number(minInput.value).toLocaleString()}` : "下限なし";
       const high = maxInput?.value ? `¥${Number(maxInput.value).toLocaleString()}` : "上限なし";
@@ -939,9 +957,430 @@ document.addEventListener("DOMContentLoaded", () => {
 
   brands.forEach(input => input.addEventListener("change", renderChips));
   categories.forEach(input => input.addEventListener("change", renderChips));
+  sleeves.forEach(input => input.addEventListener("change", renderChips));
+  colors.forEach(input => input.addEventListener("change", renderChips));
   minInput?.addEventListener("input", renderChips);
   maxInput?.addEventListener("input", renderChips);
   stock?.addEventListener("change", renderChips);
   clear?.addEventListener("click", renderChips);
   renderChips();
+});
+
+
+/* =========================================
+   AUTH / ACCOUNT / WISHLIST / TOAST (FULL DEMO)
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const AUTH_SESSION_KEY = "selectShopDemoAuthSession";
+  const AUTH_USERS_KEY = "selectShopDemoAuthUsers";
+  const WISHLIST_PREFIX = "selectShopWishlist:";
+  const RECENT_SEARCH_KEY = "siteRecentSearchProducts";
+  const RECENT_VIEW_KEY = "siteRecentViewedProducts";
+
+  const DEMO_USER = {
+    name: "デモ太郎",
+    email: "demo@selectshop.jp",
+    password: "password123"
+  };
+
+  function readSession() {
+    try {
+      return JSON.parse(
+        localStorage.getItem(AUTH_SESSION_KEY) ||
+        sessionStorage.getItem(AUTH_SESSION_KEY) ||
+        "null"
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  function clearSession() {
+    try {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+    } catch {}
+  }
+
+  function saveSession(session, persistent) {
+    clearSession();
+    const raw = JSON.stringify(session);
+    try {
+      if (persistent) {
+        localStorage.setItem(AUTH_SESSION_KEY, raw);
+      } else {
+        sessionStorage.setItem(AUTH_SESSION_KEY, raw);
+      }
+    } catch {}
+  }
+
+  function readUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveUser(user) {
+    const users = readUsers().filter(u => u.email !== user.email);
+    users.push(user);
+    try {
+      localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+    } catch {}
+  }
+
+  function getWishlistKey() {
+    const session = readSession();
+    return `${WISHLIST_PREFIX}${session ? session.email : "guest"}`;
+  }
+
+  function readWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(getWishlistKey()) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveWishlist(list) {
+    try {
+      localStorage.setItem(getWishlistKey(), JSON.stringify(list));
+    } catch {}
+  }
+
+  // トースト通知
+  let toastEl = document.querySelector(".auth-toast");
+  if (!toastEl) {
+    toastEl = document.createElement("div");
+    toastEl.className = "auth-toast";
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    document.body.appendChild(toastEl);
+  }
+  let toastTimer = null;
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
+  }
+
+  // ログインアイコンの表示同期（ログイン後はマイページ導線へ）
+  const triggers = document.querySelectorAll('.login-trigger, a[aria-label="Login"], a[data-account-trigger]');
+  function syncTriggerState() {
+    const session = readSession();
+    triggers.forEach(el => {
+      el.setAttribute("data-account-trigger", "true");
+      el.classList.toggle("is-logged-in", Boolean(session));
+      el.setAttribute(
+        "aria-label",
+        session ? `Account (${session.name})` : "Login"
+      );
+      el.setAttribute("href", session ? "account.html" : "#");
+
+      let badge = el.querySelector(".login-user-name");
+      if (session) {
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "login-user-name";
+          el.appendChild(badge);
+        }
+        badge.textContent = session.name;
+      } else {
+        badge?.remove();
+      }
+    });
+  }
+
+  // モーダル制御
+  const authScreen = document.getElementById("auth-screen");
+  const closeBtn = authScreen?.querySelector(".auth-close");
+  const tabs = authScreen?.querySelectorAll(".auth-tab") || [];
+  const form = document.getElementById("auth-form");
+  const nameField = authScreen?.querySelector(".auth-name-field");
+  const nameInput = document.getElementById("auth-name");
+  const emailInput = document.getElementById("auth-email");
+  const passwordInput = document.getElementById("auth-password");
+  const rememberInput = document.getElementById("auth-remember");
+  const togglePwBtn = authScreen?.querySelector(".auth-toggle-pw");
+  const resetBtn = document.getElementById("auth-reset-btn");
+  const submitBtn = document.getElementById("auth-submit");
+  const messageEl = authScreen?.querySelector(".auth-message");
+
+  let mode = "login";
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const isSignup = mode === "signup";
+    tabs.forEach(tab => {
+      const active = tab.dataset.authMode === mode;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    if (nameField) nameField.hidden = !isSignup;
+    if (passwordInput) {
+      passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+    }
+    if (submitBtn) submitBtn.textContent = isSignup ? "CREATE ACCOUNT" : "SIGN IN";
+    if (messageEl) messageEl.textContent = "";
+  }
+
+  function openAuth(event) {
+    if (readSession()) {
+      // ログイン済みなら account.html へそのまま遷移
+      return;
+    }
+    event?.preventDefault();
+    if (!authScreen) return;
+    document.body.classList.remove("mobile-menu-open", "man-filter-open", "search-is-open");
+    if (messageEl) messageEl.textContent = "";
+    authScreen.classList.add("is-open");
+    authScreen.setAttribute("aria-hidden", "false");
+    document.body.classList.add("auth-is-open");
+    window.setTimeout(() => emailInput?.focus(), 80);
+  }
+
+  function closeAuth() {
+    if (!authScreen) return;
+    authScreen.classList.remove("is-open");
+    authScreen.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("auth-is-open");
+  }
+
+  if (authScreen) {
+    const metaEl = authScreen.querySelector(".auth-meta");
+    if (metaEl && !metaEl.querySelector("[data-demo-fill]")) {
+      const demoFillBtn = document.createElement("button");
+      demoFillBtn.type = "button";
+      demoFillBtn.className = "auth-link-btn";
+      demoFillBtn.setAttribute("data-demo-fill", "true");
+      demoFillBtn.textContent = "ダミー情報を入力";
+      demoFillBtn.addEventListener("click", () => {
+        if (nameInput) nameInput.value = DEMO_USER.name;
+        if (emailInput) emailInput.value = DEMO_USER.email;
+        if (passwordInput) passwordInput.value = DEMO_USER.password;
+        if (messageEl) {
+          messageEl.textContent = `テスト用：${DEMO_USER.name} / ${DEMO_USER.email} / ${DEMO_USER.password}`;
+        }
+      });
+      metaEl.appendChild(demoFillBtn);
+    }
+
+    closeBtn?.addEventListener("click", closeAuth);
+    authScreen.addEventListener("click", event => {
+      if (event.target === authScreen) closeAuth();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && authScreen.classList.contains("is-open")) closeAuth();
+    });
+    tabs.forEach(tab => tab.addEventListener("click", () => setMode(tab.dataset.authMode)));
+
+    togglePwBtn?.addEventListener("click", () => {
+      if (!passwordInput) return;
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePwBtn.textContent = isHidden ? "HIDE" : "SHOW";
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      if (!messageEl) return;
+      const email = emailInput?.value.trim() || DEMO_USER.email;
+      messageEl.textContent = `試作版：${email} 宛に再設定案内を送った想定です（テストPW: ${DEMO_USER.password}）。`;
+    });
+
+    form?.addEventListener("submit", event => {
+      event.preventDefault();
+      const email = emailInput?.value.trim().toLowerCase() || "";
+      const password = passwordInput?.value || "";
+      const name = nameInput?.value.trim() || "GUEST MEMBER";
+      const persistent = Boolean(rememberInput?.checked);
+
+      if (!email || !password) {
+        if (messageEl) messageEl.textContent = "メールアドレスとパスワードを入力してください。";
+        return;
+      }
+
+      let sessionUser = null;
+      if (mode === "signup") {
+        saveUser({ name, email, password });
+        sessionUser = { name, email };
+      } else {
+        const matched = readUsers().find(u => u.email === email && u.password === password);
+        const isDemo = email === DEMO_USER.email && password === DEMO_USER.password;
+        if (!matched && !isDemo) {
+          if (messageEl) {
+            messageEl.textContent = "一致しません。「ダミー情報を入力」を押すか、SIGN UPで登録してください。";
+          }
+          return;
+        }
+        sessionUser = matched
+          ? { name: matched.name, email: matched.email }
+          : { name: DEMO_USER.name, email: DEMO_USER.email };
+      }
+
+      saveSession(sessionUser, persistent);
+      syncTriggerState();
+      syncWishlistButtons();
+
+      const doneText =
+        mode === "signup"
+          ? `${sessionUser.name}さんでアカウント登録・サインインできました`
+          : `${sessionUser.name}さんでサインインできました`;
+
+      if (messageEl) {
+        messageEl.textContent = doneText;
+      }
+      showToast(doneText);
+
+      window.setTimeout(() => {
+        closeAuth();
+      }, 900);
+    });
+  }
+
+  triggers.forEach(el => el.addEventListener("click", openAuth));
+
+  // お気に入り（♡）ボタンを全商品カードに自動設置
+  function getProductData(card) {
+    const link = card.querySelector("a");
+    const img = card.querySelector("img");
+    const nameEl = card.querySelector("h3, h4");
+    const brandEl = card.querySelector(".product-brand");
+    const priceEl = card.querySelector(".product-price");
+    const name = nameEl?.textContent.trim() || img?.alt || "PRODUCT";
+    const href = link?.getAttribute("href") || "#";
+    return {
+      id: `${name}::${href}`,
+      href,
+      image: img?.getAttribute("src") || "",
+      name,
+      brand: brandEl?.textContent.trim() || "",
+      price: priceEl?.textContent.trim() || ""
+    };
+  }
+
+  function syncWishlistButtons() {
+    const wishlist = readWishlist();
+    const ids = new Set(wishlist.map(item => item.id));
+    document.querySelectorAll(".product-item .wishlist-btn").forEach(btn => {
+      const active = ids.has(btn.dataset.productId);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = active ? "♥" : "♡";
+    });
+  }
+
+  document.querySelectorAll(".product-item").forEach(card => {
+    if (card.querySelector(".wishlist-btn")) return;
+    const data = getProductData(card);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wishlist-btn";
+    btn.dataset.productId = data.id;
+    btn.setAttribute("aria-label", `${data.name}をお気に入りに追加`);
+    btn.textContent = "♡";
+    btn.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!readSession()) {
+        openAuth(event);
+        showToast("お気に入り機能はログイン後に利用できます");
+        return;
+      }
+      const list = readWishlist();
+      const exists = list.some(item => item.id === data.id);
+      const next = exists
+        ? list.filter(item => item.id !== data.id)
+        : [data, ...list];
+      saveWishlist(next);
+      syncWishlistButtons();
+      showToast(exists ? "お気に入りから削除しました" : "お気に入りに追加しました");
+    });
+    card.appendChild(btn);
+  });
+
+  // マイページ（account.html）の描画
+  const accountRoot = document.getElementById("account-page");
+  if (accountRoot) {
+    const session = readSession();
+    const nameEl = document.getElementById("account-user-name");
+    const emailEl = document.getElementById("account-user-email");
+    const welcomeEl = document.getElementById("account-welcome");
+    const wishlistGrid = document.getElementById("account-wishlist");
+    const recentGrid = document.getElementById("account-recent");
+    const logoutBtn = document.getElementById("account-logout-btn");
+    const closeAccountBtn = document.getElementById("account-close-btn");
+    closeAccountBtn?.addEventListener("click", () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        location.href = "index.html";
+      }
+    });
+
+    if (!session) {
+      accountRoot.innerHTML = `
+        <div class="account-header">
+          <div>
+            <h1>MY ACCOUNT</h1>
+            <p>ログインすると、お気に入り・履歴・注文情報が表示されます。</p>
+          </div>
+          <a href="index.html" class="account-logout-btn">HOME</a>
+        </div>
+      `;
+    } else {
+      if (welcomeEl) welcomeEl.textContent = `${session.name} さんのマイページ（試作版）`;
+      if (nameEl) nameEl.textContent = session.name;
+      if (emailEl) emailEl.textContent = session.email;
+
+      const renderCards = (container, items, emptyText) => {
+        if (!container) return;
+        container.replaceChildren();
+        if (!items.length) {
+          container.innerHTML = `<p style="font-size:12px;color:#777;">${emptyText}</p>`;
+          return;
+        }
+        items.forEach(item => {
+          const article = document.createElement("article");
+          article.className = "product-item";
+          article.innerHTML = `
+            <a href="${item.href}">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
+              ${item.brand ? `<p class="product-brand">${item.brand}</p>` : ""}
+              <h3>${item.name}</h3>
+              ${item.price ? `<p class="product-price">${item.price}</p>` : ""}
+            </a>
+          `;
+          container.appendChild(article);
+        });
+      };
+
+      renderCards(wishlistGrid, readWishlist(), "お気に入りに登録された商品はまだありません。");
+
+      try {
+        const recentViewed = JSON.parse(localStorage.getItem(RECENT_VIEW_KEY) || "[]");
+        const recentSearch = JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || "[]");
+        renderCards(
+          recentGrid,
+          recentViewed.length ? recentViewed : recentSearch,
+          "閲覧・検索履歴はまだありません。"
+        );
+      } catch {
+        renderCards(recentGrid, [], "閲覧・検索履歴はまだありません。");
+      }
+
+      logoutBtn?.addEventListener("click", () => {
+        clearSession();
+        syncTriggerState();
+        showToast("ログアウトしました");
+        setTimeout(() => {
+          location.href = "index.html";
+        }, 400);
+      });
+    }
+  }
+
+  syncTriggerState();
+  syncWishlistButtons();
 });

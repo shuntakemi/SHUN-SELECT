@@ -436,8 +436,6 @@ button {
   cursor: pointer;
 }
 
-/* MENUの丸印 */
-
 .menu-dot {
   display: block;
   width: 5px;
@@ -446,14 +444,10 @@ button {
   background: transparent;
 }
 
-/* MENUの文字 */
-
 .menu-label {
   display: inline-block;
   transition: transform 0.3s ease;
 }
-
-/* 親メニューのホバー */
 
 .menu-nav .menu-row,
 .menu-nav .menu-row:hover {
@@ -472,8 +466,6 @@ button {
   background: #999;
 }
 
-/* 開閉矢印 */
-
 .menu-arrow {
   width: 6px;
   height: 6px;
@@ -488,8 +480,6 @@ button {
 .menu-nav .menu-expand[aria-expanded="true"] .menu-arrow {
   transform: rotate(225deg);
 }
-
-/* サブメニューリンク */
 
 .menu-sub-link {
   position: relative;
@@ -515,12 +505,10 @@ button {
 
 /* =========================================
    08. MENU ACCORDION
-   PC：最大12項目対応
+   PC：遅延なしで素早く開閉
 ========================================= */
 
 @media screen and (min-width: 768px) {
-
-  /* 閉じた状態 */
 
   .menu-group .menu-subnav {
     display: flex;
@@ -531,171 +519,43 @@ button {
     margin: 0 0 0 7px;
     padding: 0 0 0 17px;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     border-left: 1px solid #ddd;
     transition:
-      max-height 0.4s ease 0.55s,
-      opacity 0.25s ease 0.55s,
-      transform 0.4s ease 0.55s,
-      margin 0.4s ease 0.55s,
-      padding 0.4s ease 0.55s;
+      max-height 0.35s ease,
+      opacity 0.2s ease,
+      transform 0.35s ease,
+      margin 0.35s ease,
+      padding 0.35s ease;
   }
 
-  /* 開いた状態 */
-
   .menu-group.is-open .menu-subnav {
-    max-height: 1000px;
+    max-height: 1400px;
     margin: 16px 0 5px 7px;
     padding: 2px 0 2px 17px;
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0s;
   }
-
-  /* リンクの初期状態 */
 
   .menu-group .menu-sub-link {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     transition:
-      opacity 0.25s ease,
-      transform 0.3s ease;
+      opacity 0.2s ease,
+      transform 0.25s ease;
   }
 
-  /* 開くとき：上から順番に表示 */
-
-  .menu-group.is-open .menu-sub-link:nth-child(1) {
+  .menu-group.is-open .menu-sub-link {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0.05s;
   }
-
-  .menu-group.is-open .menu-sub-link:nth-child(2) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.10s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(3) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.15s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(4) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.20s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(5) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.25s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(6) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.30s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(7) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.35s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(8) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.40s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(9) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.45s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(10) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.50s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(11) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.55s;
-  }
-
-  .menu-group.is-open .menu-sub-link:nth-child(12) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.60s;
-  }
-
-  /* 閉じるとき：下から逆順に消える */
 
   .menu-group:not(.is-open) .menu-sub-link {
-    transition:
-      opacity 0.25s ease,
-      transform 0.3s ease;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(1) {
     transition-delay: 0s;
   }
 
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(2) {
-    transition-delay: 0.05s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(3) {
-    transition-delay: 0.10s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(4) {
-    transition-delay: 0.15s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(5) {
-    transition-delay: 0.20s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(6) {
-    transition-delay: 0.25s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(7) {
-    transition-delay: 0.30s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(8) {
-    transition-delay: 0.35s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(9) {
-    transition-delay: 0.40s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(10) {
-    transition-delay: 0.45s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(11) {
-    transition-delay: 0.50s;
-  }
-
-  .menu-group:not(.is-open) .menu-sub-link:nth-last-child(12) {
-    transition-delay: 0.55s;
-  }
-
-  /* リンクが消えてから親メニューを収納 */
-
   .menu-group:not(.is-open) .menu-subnav {
-    transition-delay: 0.55s;
+    transition-delay: 0s;
   }
 }
 
@@ -913,8 +773,6 @@ button {
   font-size: 23px;
   font-weight: 300;
 }
-
-/* CATEGORY CUSTOM CURSOR */
 
 .category-cursor {
   position: fixed;
@@ -1171,8 +1029,6 @@ button {
    18. SEARCH MODAL
 ========================================= */
 
-/* 検索ボタン */
-
 .search-trigger {
   display: flex;
   align-items: center;
@@ -1192,8 +1048,6 @@ button {
 .search-trigger svg {
   display: block;
 }
-
-/* 背景オーバーレイ */
 
 .search-screen {
   position: fixed;
@@ -1221,8 +1075,6 @@ button {
   transform: none;
 }
 
-/* 中央の検索ウィンドウ */
-
 .search-screen-inner {
   width: min(760px, calc(100vw - 40px));
   min-height: 0;
@@ -1242,8 +1094,6 @@ button {
   transform: translateY(0) scale(1);
 }
 
-/* 上部 */
-
 .search-screen-top {
   display: flex;
   align-items: center;
@@ -1258,8 +1108,6 @@ button {
   font-weight: 600;
   letter-spacing: 0.18em;
 }
-
-/* 閉じるボタン */
 
 .search-close {
   position: relative;
@@ -1295,8 +1143,6 @@ button {
 .search-close:hover span:last-child {
   transform: rotate(45deg);
 }
-
-/* 検索フォーム */
 
 .search-form {
   display: flex;
@@ -1353,8 +1199,6 @@ button {
   color: #111;
 }
 
-/* 検索結果見出し */
-
 .search-result-heading {
   display: flex;
   align-items: center;
@@ -1367,8 +1211,6 @@ button {
   color: #999;
   font-size: 10px;
 }
-
-/* 検索候補・履歴 */
 
 .search-suggestions,
 .search-history-grid {
@@ -1437,8 +1279,6 @@ button {
   font-size: 12px;
 }
 
-/* 検索画面表示中の背景スクロール防止 */
-
 body.search-is-open {
   overflow: hidden;
 }
@@ -1448,13 +1288,9 @@ body.search-is-open {
    19. MOBILE MENU ELEMENTS
 ========================================= */
 
-/* 閉じるボタン：PCでは非表示 */
-
 .mobile-menu-close {
   display: none;
 }
-
-/* PCではショップ情報を非表示 */
 
 .mobile-shop-info {
   display: none;
@@ -1520,10 +1356,6 @@ body.search-is-open {
 ========================================= */
 
 @media screen and (max-width: 767px) {
-
-  /* ---------------------------------
-     HEADER
-  --------------------------------- */
 
   .header {
     position: sticky;
@@ -1596,10 +1428,6 @@ body.search-is-open {
     transform: translateY(-100%);
   }
 
-  /* ---------------------------------
-     MAIN VISUAL
-  --------------------------------- */
-
   .brand-slideshow {
     height: calc(100svh - 64px);
     min-height: 0;
@@ -1610,10 +1438,6 @@ body.search-is-open {
     left: 5%;
     bottom: 12%;
   }
-
-  /* ---------------------------------
-     PAGE LAYOUT
-  --------------------------------- */
 
   .page-layout {
     display: block;
@@ -1627,10 +1451,6 @@ body.search-is-open {
   .section-heading h2 {
     font-size: 19px;
   }
-
-  /* ---------------------------------
-     MOBILE INDEX
-  --------------------------------- */
 
   .sidebar {
     position: sticky !important;
@@ -1713,8 +1533,6 @@ body.search-is-open {
     transform: scaleX(1);
   }
 
-  /* 通常時はMENUを隠す */
-
   .sidebar-scroll .menu-title,
   .sidebar-scroll .menu-nav {
     display: none !important;
@@ -1724,17 +1542,11 @@ body.search-is-open {
     top: 0 !important;
   }
 
-  /* ---------------------------------
-     CONTENT
-  --------------------------------- */
-
   .product-grid,
   .styling-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 12px;
   }
-
-  /* CATEGORY */
 
   .category-section {
     padding: 60px 0;
@@ -1760,8 +1572,6 @@ body.search-is-open {
     display: none;
   }
 
-  /* TOPICS */
-
   .topics-item a {
     grid-template-columns: 85px 55px 1fr;
     gap: 8px;
@@ -1771,8 +1581,6 @@ body.search-is-open {
   .topics-item h3 {
     font-size: 10px;
   }
-
-  /* BRAND LIST */
 
   .brand-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1785,8 +1593,6 @@ body.search-is-open {
     padding: 12px 4px;
     font-size: 13px;
   }
-
-  /* SHOP CARD */
 
   .shop-card-section {
     padding: 60px 5%;
@@ -1801,8 +1607,6 @@ body.search-is-open {
   .shop-card-brand h2 {
     font-size: 32px;
   }
-
-  /* FOOTER */
 
   .footer {
     padding: 45px 5% 20px;
@@ -1832,10 +1636,6 @@ body.search-is-open {
     gap: 15px;
   }
 
-  /* ---------------------------------
-     MOBILE MENU OVERLAY
-  --------------------------------- */
-
   .mobile-menu-overlay {
     position: fixed;
     inset: 0;
@@ -1855,10 +1655,6 @@ body.search-is-open {
     pointer-events: auto;
   }
 
-  /* ---------------------------------
-     MOBILE SLIDE MENU
-  --------------------------------- */
-
   body.mobile-menu-open .sidebar {
     position: fixed !important;
     top: 0 !important;
@@ -1877,8 +1673,6 @@ body.search-is-open {
     box-shadow: 10px 0 35px rgba(0, 0, 0, 0.08);
   }
 
-  /* メニューが閉じているときは左側へ */
-
   .sidebar {
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
@@ -1894,14 +1688,10 @@ body.search-is-open {
     overflow-y: auto !important;
   }
 
-  /* メニューを開いたらINDEXを隠す */
-
   body.mobile-menu-open .sidebar-scroll .index-title,
   body.mobile-menu-open .sidebar-scroll .index-nav {
     display: none !important;
   }
-
-  /* MENUを表示 */
 
   body.mobile-menu-open .sidebar-scroll .menu-title {
     display: block !important;
@@ -1926,8 +1716,6 @@ body.search-is-open {
     justify-self: center;
   }
 
-  /* スマホ用アコーディオン */
-
   body.mobile-menu-open .sidebar-scroll .menu-group .menu-subnav {
     display: flex !important;
     flex-direction: column;
@@ -1940,13 +1728,13 @@ body.search-is-open {
     border-left: 1px solid #ddd;
     transition:
       max-height 0.35s ease,
-      opacity 0.25s ease,
+      opacity 0.2s ease,
       margin 0.35s ease,
       padding 0.35s ease;
   }
 
   body.mobile-menu-open .sidebar-scroll .menu-group.is-open .menu-subnav {
-    max-height: 500px;
+    max-height: 1400px;
     margin: 16px 0 5px 7px;
     padding: 2px 0 2px 17px;
     opacity: 1;
@@ -1956,10 +1744,6 @@ body.search-is-open {
     display: block;
     font-size: 10px;
   }
-
-  /* ---------------------------------
-     MOBILE MENU CLOSE BUTTON
-  --------------------------------- */
 
   .mobile-menu-close {
     position: absolute;
@@ -1980,10 +1764,6 @@ body.search-is-open {
     line-height: 1;
     cursor: pointer;
   }
-
-  /* ---------------------------------
-     MOBILE SHOP INFO
-  --------------------------------- */
 
   .mobile-shop-info {
     display: none;
@@ -2012,15 +1792,9 @@ body.search-is-open {
     letter-spacing: 0.12em;
   }
 
-  /* ---------------------------------
-     BODY SCROLL LOCK
-  --------------------------------- */
-
   body.mobile-menu-open {
     overflow: hidden !important;
   }
-
-  /* ヘッダーはメニューより前面 */
 
   body.mobile-menu-open .header {
     z-index: 2003 !important;
@@ -2047,12 +1821,10 @@ body.search-is-open {
    FIX: MOBILE MENU CLOSE BUTTON
 ========================================= */
 
-/* 通常時・PCでは必ず非表示 */
 .sidebar .mobile-menu-close {
   display: none !important;
 }
 
-/* スマホでメニューを開いたときだけ表示 */
 @media screen and (max-width: 767px) {
   body.mobile-menu-open .sidebar .mobile-menu-close {
     position: absolute;
@@ -2085,7 +1857,6 @@ body.search-is-open {
    FOOTER REVEAL EFFECT
 ========================================= */
 
-/* 白いページ本体を手前に配置 */
 .site-shell {
   position: relative;
   z-index: 2;
@@ -2093,7 +1864,6 @@ body.search-is-open {
   margin-bottom: 0;
 }
 
-/* 黒いフッターを画面下に固定 */
 .footer {
   position: sticky;
   bottom: 0;
@@ -2104,7 +1874,6 @@ body.search-is-open {
 
 /* =========================================
    MOBILE MENU OVERLAY FIX
-   メニュー部分だけ暗くしない
 ========================================= */
 
 @media screen and (max-width: 767px) {
@@ -2117,7 +1886,6 @@ body.search-is-open {
 
 }
 
-/* スマホ：フッターの大きなロゴの見切れ防止 */
 @media screen and (max-width: 767px) {
   .footer-big-logo {
     width: 100%;
@@ -2150,19 +1918,16 @@ body.search-is-open {
   padding: 0;
   border: none;
   background: transparent;
-  color: #111;
+  color: #fff;
+  mix-blend-mode: difference;
   cursor: pointer;
 
-  /* 最初は非表示 */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.4s ease, visibility 0.4s ease;
-  color: #fff;
-  mix-blend-mode: difference;
 }
 
-/* メインビジュアルを過ぎたら表示 */
 .page-top.is-visible {
   opacity: 1;
   visibility: visible;
@@ -2189,7 +1954,6 @@ body.search-is-open {
   transform: translateY(-5px);
 }
 
-/* スマホ */
 @media screen and (max-width: 767px) {
   .page-top {
     right: 15px;
@@ -2236,7 +2000,6 @@ body.search-is-open {
     touch-action: manipulation;
   }
 
-  /* ●の見た目 */
   .slide-pagination button::before {
     content: "";
     display: block;
@@ -2247,7 +2010,6 @@ body.search-is-open {
     background: transparent;
   }
 
-  /* 選択中の● */
   .slide-pagination button.active::before {
     background: #fff;
   }
@@ -2270,7 +2032,6 @@ body.search-is-open {
   letter-spacing: 0.15em;
 }
 
-/* 親グループ並び・行間隔を MENU（.menu-nav { gap: 22px }）と一致 */
 .man-filter-panel .man-filter-groups {
   display: flex;
   flex-direction: column;
@@ -2286,7 +2047,7 @@ body.search-is-open {
   letter-spacing: 0.08em;
 }
 
-/* PC版：MENUと同一のアコーディオン開閉＆順番アニメーション */
+/* PC版：遅延なしで素早く開閉 */
 @media screen and (min-width: 768px) {
   .man-filter-panel .man-filter-group .menu-subnav {
     display: flex;
@@ -2297,23 +2058,22 @@ body.search-is-open {
     margin: 0 0 0 7px;
     padding: 0 0 0 17px;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     border-left: 1px solid #ddd;
     transition:
-      max-height 0.4s ease 0.55s,
-      opacity 0.25s ease 0.55s,
-      transform 0.4s ease 0.55s,
-      margin 0.4s ease 0.55s,
-      padding 0.4s ease 0.55s;
+      max-height 0.35s ease,
+      opacity 0.2s ease,
+      transform 0.35s ease,
+      margin 0.35s ease,
+      padding 0.35s ease;
   }
 
   .man-filter-panel .man-filter-group.is-open .menu-subnav {
-    max-height: 1000px;
+    max-height: 1400px;
     margin: 16px 0 5px 7px;
     padding: 2px 0 2px 17px;
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0s;
   }
 
   .man-filter-panel .man-filter-option {
@@ -2330,95 +2090,25 @@ body.search-is-open {
     line-height: 1.6;
     text-decoration: none;
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     transition:
-      opacity 0.25s ease,
-      transform 0.3s ease;
+      opacity 0.2s ease,
+      transform 0.25s ease;
   }
 
   .man-filter-panel .man-filter-option:hover {
     transform: translateX(8px);
   }
 
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(1) {
+  .man-filter-panel .man-filter-group.is-open .man-filter-option {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0.05s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(2) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.10s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(3) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.15s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(4) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.20s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(5) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.25s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(6) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.30s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(7) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.35s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(8) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.40s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(9) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.45s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(10) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.50s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(11) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.55s;
-  }
-  .man-filter-panel .man-filter-group.is-open .menu-sub-link:nth-child(12) {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.60s;
   }
 
-  .man-filter-panel .man-filter-group:not(.is-open) .man-filter-option {
-    transition:
-      opacity 0.25s ease,
-      transform 0.3s ease;
+  .man-filter-panel .man-filter-group:not(.is-open) .man-filter-option,
+  .man-filter-panel .man-filter-group:not(.is-open) .menu-subnav {
+    transition-delay: 0s;
   }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(1) { transition-delay: 0s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(2) { transition-delay: 0.05s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(3) { transition-delay: 0.10s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(4) { transition-delay: 0.15s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(5) { transition-delay: 0.20s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(6) { transition-delay: 0.25s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(7) { transition-delay: 0.30s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(8) { transition-delay: 0.35s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(9) { transition-delay: 0.40s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(10) { transition-delay: 0.45s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(11) { transition-delay: 0.50s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-sub-link:nth-last-child(12) { transition-delay: 0.55s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .menu-subnav { transition-delay: 0.55s; }
 }
 
 .man-filter-option input[type="checkbox"] {
@@ -2579,39 +2269,36 @@ body.search-is-open {
     margin: 0 0 0 7px;
     padding: 0 0 0 17px;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     border-left: 1px solid #ddd;
     transition:
-      max-height 0.35s ease 0.55s,
-      opacity 0.25s ease 0.55s,
-      transform 0.35s ease 0.55s,
-      margin 0.35s ease 0.55s,
-      padding 0.35s ease 0.55s;
+      max-height 0.35s ease,
+      opacity 0.2s ease,
+      transform 0.35s ease,
+      margin 0.35s ease,
+      padding 0.35s ease;
   }
   .man-filter-panel .man-filter-group.is-open .man-filter-options {
-    max-height: 500px;
+    max-height: 1400px;
     margin: 16px 0 5px 7px;
     padding: 2px 0 2px 17px;
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0s;
   }
   .man-filter-panel .man-filter-option {
     font-size: 10px;
     opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.25s ease, transform 0.3s ease;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.25s ease;
   }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: .05s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: .10s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: .15s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: .20s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: .25s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: .30s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: .35s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: .40s; }
-  .man-filter-panel .man-filter-group.is-open .man-filter-option:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: .45s; }
-  .man-filter-panel .man-filter-group:not(.is-open) .man-filter-option { transition-delay: 0s; }
+  .man-filter-panel .man-filter-group.is-open .man-filter-option {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .man-filter-panel .man-filter-group:not(.is-open) .man-filter-option,
+  .man-filter-panel .man-filter-group:not(.is-open) .man-filter-options {
+    transition-delay: 0s;
+  }
 }
 
 
@@ -2731,7 +2418,6 @@ body.search-is-open {
     cursor: pointer;
   }
 
-  /* 通常時：MANページのsidebar（絞り込み・メニュー）は隠す */
   body.man-page:not(.mobile-menu-open):not(.man-filter-open) .sidebar {
     position: fixed !important;
     top: auto !important;
@@ -2749,7 +2435,6 @@ body.search-is-open {
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease !important;
   }
 
-  /* 絞り込みボタン押下時：下からスライドアップ（画面上部64px残し） */
   body.man-page.man-filter-open {
     overflow: hidden !important;
   }
@@ -2826,7 +2511,6 @@ body.search-is-open {
     cursor: pointer;
   }
 
-  /* ハンバーガー押下時：index.htmlと全く同じ左スライドメニュー */
   body.man-page.mobile-menu-open .man-filter-panel {
     display: none !important;
   }
@@ -2848,14 +2532,10 @@ body.search-is-open {
   }
 }
 
-
-/* FILTERのBRAND・CATEGORYの間隔をMENUと統一 */
 .man-filter-panel .man-filter-group + .man-filter-group {
   margin-top: 22px;
 }
 
-
-/* FILTERの矢印ホバーアニメーションをMENUと統一 */
 .man-filter-panel .menu-expand:hover .menu-arrow,
 .man-filter-panel .menu-expand[aria-expanded="true"] .menu-arrow {
   transform: rotate(225deg);
@@ -2887,8 +2567,6 @@ body.search-is-open {
   }
 }
 
-
-/* スマホでのダブルタップズームと価格入力時の自動ズームを防止 */
 html,
 body {
   touch-action: manipulation;
@@ -2897,5 +2575,480 @@ body {
 @media screen and (max-width: 767px) {
   .man-price-inputs input {
     font-size: 16px !important;
+  }
+}
+
+/* FILTER: SLEEVE TYPE & COLOR */
+.man-filter-panel .man-color-option > span { display:inline-flex; align-items:center; gap:9px; }
+.man-filter-panel .man-color-swatch { display:inline-block; flex:0 0 13px; width:13px; height:13px; border:1px solid var(--swatch-border,#999); border-radius:50%; background:var(--swatch,#fff); box-sizing:border-box; }
+.man-filter-panel .man-color-option input:checked + span .man-color-swatch { outline:1px solid #111; outline-offset:2px; }
+
+/* =========================================
+   AUTH MODAL (MATCHES SEARCH SCREEN)
+========================================= */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.auth-screen.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-screen-inner {
+  width: min(460px, calc(100vw - 40px));
+  padding: 34px 36px 38px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.12);
+  transform: translateY(15px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.auth-screen.is-open .auth-screen-inner {
+  transform: translateY(0) scale(1);
+}
+
+.auth-screen-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.auth-tab {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #999;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+.auth-tab.is-active {
+  color: #111;
+  border-bottom-color: #111;
+}
+
+.auth-close {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.auth-close::before,
+.auth-close::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 6px;
+  width: 22px;
+  height: 1px;
+  background: #111;
+}
+
+.auth-close::before { transform: rotate(45deg); }
+.auth-close::after  { transform: rotate(-45deg); }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-field label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #555;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid #111;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-field input::placeholder {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-toggle-pw {
+  position: absolute;
+  right: 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.auth-toggle-pw:hover {
+  color: #111;
+}
+
+.auth-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  color: #666;
+}
+
+.auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.auth-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-link-btn:hover {
+  color: #111;
+}
+
+.auth-message {
+  min-height: 16px;
+  font-size: 11px;
+  color: #111;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.auth-submit:hover {
+  background: #fff;
+  color: #111;
+}
+
+body.auth-is-open {
+  overflow: hidden;
+}
+
+.login-trigger.is-logged-in {
+  position: relative;
+}
+
+.login-trigger.is-logged-in::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #111;
+}
+
+/* =========================================
+   AUTH LOGGED-IN BADGE & TOAST
+========================================= */
+.login-trigger.is-logged-in {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-trigger.is-logged-in::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #111;
+}
+
+.login-user-name {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #111;
+  white-space: nowrap;
+}
+
+.auth-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100001;
+  padding: 12px 18px;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.auth-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   WISHLIST HEART BUTTON
+========================================= */
+.product-item {
+  position: relative;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.wishlist-btn.is-active {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+/* =========================================
+   ACCOUNT PAGE (account.html)
+========================================= */
+.account-page {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 110px 24px 96px;
+  background: #ffffff;
+  color: #111111;
+}
+
+.account-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #111;
+}
+
+.account-header h1 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.account-header p {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #666;
+}
+
+.account-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-section {
+  margin-top: 48px;
+}
+
+.account-section-title {
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #111;
+}
+
+.account-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.account-profile-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #777;
+}
+
+.account-profile-value {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #111;
+}
+
+.account-orders {
+  border-top: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.account-order-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 120px 100px;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 12px;
+  align-items: center;
+}
+
+.account-logout-btn {
+  padding: 11px 22px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-logout-btn:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* 枠の右上外側に固定する閉じるボタン */
+.account-close-btn {
+  position: fixed;
+  top: 92px;
+  right: max(20px, calc((100vw - 960px) / 2 - 56px));
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #111;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-close-btn::before,
+.account-close-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 1px;
+  background: #111;
+  transition: background 0.2s ease;
+}
+
+.account-close-btn::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.account-close-btn::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.account-close-btn:hover {
+  background: #111;
+}
+
+.account-close-btn:hover::before,
+.account-close-btn:hover::after {
+  background: #fff;
+}
+
+@media (max-width: 1100px) {
+  .account-close-btn {
+    top: 84px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .login-user-name {
+    display: none;
+  }
+
+  .account-order-row {
+    grid-template-columns: 1fr 1fr;
   }
 }
