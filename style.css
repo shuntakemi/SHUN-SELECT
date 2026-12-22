@@ -3474,3 +3474,15 @@ body.auth-is-open {
     transform: translateY(-100%);
   }
 }
+
+/* =========================================
+   BRAND PAGE DESCRIPTION
+========================================= */
+
+.brand-page-desc {
+  margin-top: 10px;
+  max-width: 600px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #666;
+}
