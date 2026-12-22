@@ -3256,17 +3256,11 @@ body.auth-is-open {
   border-top: 1px solid #e5e5e5;
 }
 
-.pdp-specs details {
-  border-bottom: 1px solid #e5e5e5;
-  padding: 14px 0;
-}
-
-.pdp-specs summary {
+.pdp-spec-title {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  cursor: pointer;
-  list-style: none;
+  color: #111;
 }
 
 .pdp-specs p {
@@ -3342,3 +3336,16 @@ body.auth-is-open {
   color: #111;
 }
 
+@media screen and (max-width: 767px) {
+  .man-filter-panel .man-filter-option.man-color-option {
+    gap: 0;
+  }
+
+  .man-filter-panel .man-color-option input[type="checkbox"] {
+    margin-right: 25px;
+  }
+
+  .man-filter-panel .man-color-option > span {
+    gap: 10px;
+  }
+}
