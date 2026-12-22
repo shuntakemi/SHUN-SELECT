@@ -1110,7 +1110,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let mode = "login";
 
-  function setMode(nextMode) {
+ function setMode(nextMode) {
     mode = nextMode;
     const isSignup = mode === "signup";
     tabs.forEach(tab => {
@@ -1118,7 +1118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
     });
-    if (nameField) nameField.hidden = !isSignup;
+    if (nameField) nameField.hidden = false;
     if (passwordInput) {
       passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
     }
@@ -1135,10 +1135,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!authScreen) return;
     document.body.classList.remove("mobile-menu-open", "man-filter-open", "search-is-open");
     if (messageEl) messageEl.textContent = "";
+    setMode("login"); // 毎回名前欄を表示した状態から始める場合
     authScreen.classList.add("is-open");
     authScreen.setAttribute("aria-hidden", "false");
     document.body.classList.add("auth-is-open");
-    window.setTimeout(() => emailInput?.focus(), 80);
+    window.setTimeout(() => {
+      (nameInput || emailInput)?.focus();
+    }, 80);
   }
 
   function closeAuth() {
@@ -1155,7 +1158,7 @@ document.addEventListener("DOMContentLoaded", () => {
       demoFillBtn.type = "button";
       demoFillBtn.className = "auth-link-btn";
       demoFillBtn.setAttribute("data-demo-fill", "true");
-      demoFillBtn.textContent = "ダミー情報を入力";
+      demoFillBtn.textContent = "テスト情報を入力";
       demoFillBtn.addEventListener("click", () => {
         if (nameInput) nameInput.value = DEMO_USER.name;
         if (emailInput) emailInput.value = DEMO_USER.email;
@@ -1210,7 +1213,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const isDemo = email === DEMO_USER.email && password === DEMO_USER.password;
         if (!matched && !isDemo) {
           if (messageEl) {
-            messageEl.textContent = "一致しません。「ダミー情報を入力」を押すか、SIGN UPで登録してください。";
+            messageEl.textContent = "一致しません。「テスト情報を入力」を押すか、SIGN UPで登録してください。";
           }
           return;
         }
@@ -1383,4 +1386,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
   syncTriggerState();
   syncWishlistButtons();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!document.body.classList.contains("product-page")) return;
+
+  const mainImg = document.getElementById("pdp-main-img");
+  document.querySelectorAll(".pdp-thumb").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pdp-thumb").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      if (mainImg && btn.dataset.src) mainImg.src = btn.dataset.src;
+    });
+  });
+
+  const bindChips = (containerId, labelId) => {
+    const wrap = document.getElementById(containerId);
+    const label = document.getElementById(labelId);
+    if (!wrap) return;
+    wrap.querySelectorAll(".pdp-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        wrap.querySelectorAll(".pdp-chip").forEach(c => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        if (label) label.textContent = chip.dataset.value || "";
+      });
+    });
+  };
+  bindChips("pdp-color-chips", "pdp-color-label");
+  bindChips("pdp-size-chips", "pdp-size-label");
+
+  const toast = document.querySelector(".auth-toast");
+  const notify = msg => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("is-visible");
+    setTimeout(() => toast.classList.remove("is-visible"), 2000);
+  };
+
+  document.getElementById("pdp-add-cart")?.addEventListener("click", () => {
+    const color = document.getElementById("pdp-color-label")?.textContent || "";
+    const size = document.getElementById("pdp-size-label")?.textContent || "";
+    notify(`カートに追加しました（${color} / ${size}）`);
+  });
+
+  document.getElementById("pdp-wish-btn")?.addEventListener("click", e => {
+    const btn = e.currentTarget;
+    const active = btn.getAttribute("aria-pressed") === "true";
+    btn.setAttribute("aria-pressed", String(!active));
+    btn.textContent = !active ? "♥ WISHLISTED" : "♡ WISHLIST";
+    notify(!active ? "お気に入りに追加しました" : "お気に入りから削除しました");
+  });
 });
