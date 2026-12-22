@@ -3356,3 +3356,86 @@ body.auth-is-open {
 .pdp-related {
   margin-top: 72px;
 }
+
+/* ===== Added: MAN / WOMAN Sort Toolbar (MENU arrow animation parity) ===== */
+.man-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.man-sort {
+  position: relative;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.man-sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: inherit;
+  cursor: pointer;
+}
+
+.man-sort-arrow {
+  display: inline-block;
+  margin-top: -2px;
+  transition: transform 0.25s ease;
+}
+
+.man-sort-toggle[aria-expanded="true"] .man-sort-arrow {
+  transform: rotate(-135deg);
+  margin-top: 2px;
+}
+
+.man-sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.man-sort.is-open .man-sort-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.man-sort-option {
+  width: 100%;
+  padding: 9px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 12px;
+  color: #333333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.man-sort-option:hover {
+  background-color: #f5f5f5;
+}
+
+.man-sort-option.is-active {
+  font-weight: 600;
+  color: #111111;
+}

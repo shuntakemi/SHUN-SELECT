@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Men's collection at SELECT SHOP.">
+  <meta name="description" content="MAN product list at SELECT SHOP.">
   <title>MAN | SELECT SHOP</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -11,7 +11,7 @@
 <body class="man-page">
 <div class="site-shell">
 
-  <!-- MOBILE HEADER: INDEXと共通 -->
+  <!-- MOBILE HEADER -->
   <header class="header man-mobile-header">
     <div class="header-inner">
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
@@ -23,64 +23,40 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
         </button>
         <a href="#" class="login-trigger" aria-label="Login">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="7.5" r="3.5"/>
-    <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
-  </svg>
-</a>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="3.5"/>
+            <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+          </svg>
+        </a>
         <a href="#" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg></a>
       </div>
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="メインメニュー" hidden><a href="MAN.html">MEN</a><a href="WOMAN.html">WOMEN</a></nav>
   </header>
-  <div class="man-mobile-active-filters" id="man-mobile-active-filters" aria-label="選択中の絞り込み">
-    <button type="button" class="man-chip-filter-button" id="man-chip-filter-button" aria-label="フィルターを開く" aria-controls="man-filter-panel">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
-    </button>
-    <div class="man-mobile-chip-scroll" id="man-mobile-chip-scroll"></div>
-  </div>
 
   <div class="page-layout">
     <!-- SIDEBAR -->
     <aside class="sidebar">
-
-      <!-- 固定部分：ロゴ・アイコン -->
       <div class="sidebar-header">
-
-        <h2 class="index-logo">
-          <a href="index.html">SELECT SHOP</a>
-        </h2>
-
+        <h2 class="index-logo"><a href="index.html">SELECT SHOP</a></h2>
         <div class="header-tools">
           <button class="search-trigger" type="button" aria-label="検索を開く">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.8"/>
-              <path d="m16 16 5 5"/>
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
           </button>
-          
-<a href="#" class="login-trigger" aria-label="Login">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="7.5" r="3.5"/>
-    <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
-  </svg>
-</a>
-
-          <a href="#" aria-label="Cart">
+          <a href="#" class="login-trigger" aria-label="Login">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/>
-              <circle cx="9" cy="19.5" r="1.2"/>
-              <circle cx="18" cy="19.5" r="1.2"/>
+              <circle cx="12" cy="7.5" r="3.5"/>
+              <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
             </svg>
           </a>
+          <a href="#" aria-label="Cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg>
+          </a>
         </div>
-
       </div>
 
-      <!-- MENU ONLY -->
       <div class="sidebar-scroll">
-
-        <!-- FILTER (replaces INDEX area) -->
+        <!-- FILTER -->
         <section class="man-filter-panel" id="man-filter-panel" aria-label="商品絞り込み">
           <div class="man-filter-sheet-header">
             <p class="man-filter-heading">FILTER</p>
@@ -148,18 +124,8 @@
               <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ベージュ"><span><span class="man-color-swatch" style="--swatch:#d8c2a0;--swatch-border:#d8c2a0" aria-hidden="true"></span>ベージュ</span></label>
               <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="グリーン"><span><span class="man-color-swatch" style="--swatch:#3f7d4a;--swatch-border:#3f7d4a" aria-hidden="true"></span>グリーン</span></label>
               <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ブルー"><span><span class="man-color-swatch" style="--swatch:#3978b8;--swatch-border:#3978b8" aria-hidden="true"></span>ブルー</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="パープル"><span><span class="man-color-swatch" style="--swatch:#8064a2;--swatch-border:#8064a2" aria-hidden="true"></span>パープル</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="イエロー"><span><span class="man-color-swatch" style="--swatch:#f2d13d;--swatch-border:#c9aa1c" aria-hidden="true"></span>イエロー</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="レッド"><span><span class="man-color-swatch" style="--swatch:#d83a3a;--swatch-border:#d83a3a" aria-hidden="true"></span>レッド</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="オレンジ"><span><span class="man-color-swatch" style="--swatch:#ed8732;--swatch-border:#ed8732" aria-hidden="true"></span>オレンジ</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ピンク"><span><span class="man-color-swatch" style="--swatch:#e8a8bd;--swatch-border:#d98ba5" aria-hidden="true"></span>ピンク</span></label>
               <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ネイビー"><span><span class="man-color-swatch" style="--swatch:#263b63;--swatch-border:#263b63" aria-hidden="true"></span>ネイビー</span></label>
               <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="カーキ"><span><span class="man-color-swatch" style="--swatch:#77794b;--swatch-border:#77794b" aria-hidden="true"></span>カーキ</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="バーガンディ"><span><span class="man-color-swatch" style="--swatch:#722f43;--swatch-border:#722f43" aria-hidden="true"></span>バーガンディ</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="シルバー"><span><span class="man-color-swatch" style="--swatch:#c5c8cc;--swatch-border:#aeb2b7" aria-hidden="true"></span>シルバー</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="ゴールド"><span><span class="man-color-swatch" style="--swatch:#c6a34a;--swatch-border:#b18b2e" aria-hidden="true"></span>ゴールド</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="クリア"><span><span class="man-color-swatch" style="--swatch:transparent;--swatch-border:#999999" aria-hidden="true"></span>クリア</span></label>
-              <label class="menu-sub-link man-filter-option man-color-option"><input type="checkbox" value="マルチカラー"><span><span class="man-color-swatch" style="--swatch:conic-gradient(#e44 0 25%, #edc83d 0 50%, #4b8bce 0 75%, #5a9b65 0);--swatch-border:#999999" aria-hidden="true"></span>マルチカラー</span></label>
             </div>
           </div>
 
@@ -172,7 +138,6 @@
             </div>
           </div>
 
-          <!-- STOCK FILTER -->
           <div class="filter-stock">
             <label>
               <input type="checkbox" id="stock-only">
@@ -185,51 +150,28 @@
         </section>
 
         <p class="index-title menu-title">MENU</p>
-
         <nav class="menu-nav">
-
-          <a href="MAN.html" class="menu-row">
-            <span class="menu-dot"></span>
-            <span class="menu-label">MAN</span>
+          <a href="MAN.html" class="menu-row is-current">
+            <span class="menu-dot"></span><span class="menu-label">MAN</span>
           </a>
-
           <a href="WOMAN.html" class="menu-row">
-            <span class="menu-dot"></span>
-            <span class="menu-label">WOMAN</span>
+            <span class="menu-dot"></span><span class="menu-label">WOMAN</span>
           </a>
-
-          <!-- BRAND -->
           <div class="menu-group">
             <button class="menu-row menu-expand" type="button" aria-expanded="false">
-              <span class="menu-dot"></span>
-              <span class="menu-label">BRAND</span>
-              <span class="menu-arrow"></span>
+              <span class="menu-dot"></span><span class="menu-label">BRAND</span><span class="menu-arrow"></span>
             </button>
-
             <div class="menu-subnav">
               <a href="FEATURED BRANDS01.html" class="menu-sub-link">BRAND 01</a>
               <a href="FEATURED BRANDS02.html" class="menu-sub-link">BRAND 02</a>
               <a href="FEATURED BRANDS03.html" class="menu-sub-link">BRAND 03</a>
               <a href="FEATURED BRANDS04.html" class="menu-sub-link">BRAND 04</a>
-              <a href="FEATURED BRANDS05.html" class="menu-sub-link">BRAND 05</a>
-              <a href="FEATURED BRANDS06.html" class="menu-sub-link">BRAND 06</a>
-              <a href="FEATURED BRANDS07.html" class="menu-sub-link">BRAND 07</a>
-              <a href="FEATURED BRANDS08.html" class="menu-sub-link">BRAND 08</a>
-              <a href="FEATURED BRANDS09.html" class="menu-sub-link">BRAND 09</a>
-              <a href="FEATURED BRANDS10.html" class="menu-sub-link">BRAND 10</a>
-              <a href="FEATURED BRANDS11.html" class="menu-sub-link">BRAND 11</a>
-              <a href="FEATURED BRANDS12.html" class="menu-sub-link">BRAND 12</a>
             </div>
           </div>
-
-          <!-- CATEGORY -->
           <div class="menu-group">
             <button class="menu-row menu-expand" type="button" aria-expanded="false">
-              <span class="menu-dot"></span>
-              <span class="menu-label">CATEGORY</span>
-              <span class="menu-arrow"></span>
+              <span class="menu-dot"></span><span class="menu-label">CATEGORY</span><span class="menu-arrow"></span>
             </button>
-
             <div class="menu-subnav">
               <a href="#" class="menu-sub-link">WEAR</a>
               <a href="#" class="menu-sub-link">BAGS &amp; WALLETS</a>
@@ -239,9 +181,7 @@
               <a href="#" class="menu-sub-link">LIFESTYLE</a>
             </div>
           </div>
-
         </nav>
-
       </div>
 
       <div class="mobile-shop-info">
@@ -252,153 +192,117 @@
       </div>
     </aside>
 
-    <!-- MAN CONTENT -->
-    <main class="main-content man-content">
-      <section class="content-section" id="man-items">
-        <div class="man-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">HOME</a>
-          <span aria-hidden="true">›</span>
-          <span class="breadcrumb-current">MAN</span>
-        </div>
-        <div class="section-heading">
-          <div>
-            <h2>MAN</h2>
-            <p>MEN'S COLLECTION</p>
-          </div>
-        </div>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="man-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">HOME</a>
+        <span aria-hidden="true">›</span>
+        <span class="breadcrumb-current">MAN</span>
+      </div>
 
-        <p class="man-filter-result-empty" hidden>該当する商品がありません。</p>
-        <div class="man-products-toolbar">
-          <button type="button" class="man-filter-trigger" aria-label="絞り込みを開く" aria-controls="man-filter-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4"/></svg><span>絞り込み</span>
+      <div class="man-page-header">
+        <h1 class="man-page-title">MAN</h1>
+      </div>
+
+      <!-- 件数 + 並び替え（新着順 / 金額の高い順 / 金額の低い順） -->
+      <div class="man-list-toolbar">
+        <p class="man-result-count" id="man-result-count">4 ITEMS</p>
+
+        <div class="man-sort" id="man-sort">
+          <button
+            type="button"
+            class="man-sort-toggle"
+            id="man-sort-toggle"
+            aria-expanded="false"
+            aria-controls="man-sort-menu"
+          >
+            <span class="man-sort-label" id="man-sort-label">新着順</span>
+            <span class="menu-arrow man-sort-arrow" aria-hidden="true"></span>
           </button>
-          <div class="product-result-count" aria-live="polite"><span id="result-count">0</span>件</div>
-        </div>
-        <div class="product-grid">
-          <article class="product-item" data-brand="BRAND 01" data-category="TOPS" data-price="12000" data-stock="true">
-            <a href="product-item01.html">
-              <img src="images/man-01.jpg" alt="Men's product 01">
-              <p class="product-brand">BRAND NAME</p>
-              <h3>PRODUCT NAME 01</h3>
-              <p class="product-price">¥18,000</p>
-            </a>
-          </article>
-          <article class="product-item" data-brand="BRAND 02" data-category="PANTS" data-price="18000" data-stock="true">
-            <a href="product-item02.html">
-              <img src="images/man-02.jpg" alt="Men's product 02">
-              <p class="product-brand">BRAND NAME</p>
-              <h3>PRODUCT NAME 02</h3>
-              <p class="product-price">¥22,000</p>
-            </a>
-          </article>
-          <article class="product-item" data-brand="BRAND 01" data-category="KNIT" data-price="15000" data-stock="false">
-            <a href="product-item03.html">
-              <img src="images/man-03.jpg" alt="Men's product 03">
-              <p class="product-brand">BRAND NAME</p>
-              <h3>PRODUCT NAME 03</h3>
-              <p class="product-price">¥15,000</p>
-            </a>
-          </article>
-          <article class="product-item" data-brand="BRAND 03" data-category="OUTER" data-price="28000" data-stock="true">
-            <a href="product-item04.html">
-              <img src="images/man-04.jpg" alt="Men's product 04">
-              <p class="product-brand">BRAND NAME</p>
-              <h3>PRODUCT NAME 04</h3>
-              <p class="product-price">¥28,000</p>
-            </a>
-          </article>
-        </div>
-      </section>
-    </main>
 
+          <ul class="man-sort-menu" id="man-sort-menu" role="listbox" aria-label="並び替え">
+            <li><button type="button" class="man-sort-option is-active" data-sort="newest">新着順</button></li>
+            <li><button type="button" class="man-sort-option" data-sort="price-desc">金額の高い順</button></li>
+            <li><button type="button" class="man-sort-option" data-sort="price-asc">金額の低い順</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <article class="product-item" data-brand="BRAND 01" data-category="TOPS" data-sleeve="長袖" data-color="ブラック" data-price="18000" data-stock="true">
+          <a href="product-item01.html">
+            <img src="images/man-01.jpg" alt="PRODUCT NAME 01">
+            <p class="product-brand">BRAND NAME 01</p>
+            <h3>PRODUCT NAME 01</h3>
+            <p class="product-price">¥18,000</p>
+          </a>
+        </article>
+
+        <article class="product-item" data-brand="BRAND 02" data-category="SHIRTS" data-sleeve="長袖" data-color="ネイビー" data-price="22000" data-stock="true">
+          <a href="product-item02.html">
+            <img src="images/man-02.jpg" alt="PRODUCT NAME 02">
+            <p class="product-brand">BRAND NAME 02</p>
+            <h3>PRODUCT NAME 02</h3>
+            <p class="product-price">¥22,000</p>
+          </a>
+        </article>
+
+        <article class="product-item" data-brand="BRAND 03" data-category="KNIT" data-sleeve="長袖" data-color="グレー" data-price="15000" data-stock="true">
+          <a href="product-item03.html">
+            <img src="images/man-03.jpg" alt="PRODUCT NAME 03">
+            <p class="product-brand">BRAND NAME 03</p>
+            <h3>PRODUCT NAME 03</h3>
+            <p class="product-price">¥15,000</p>
+          </a>
+        </article>
+
+        <article class="product-item" data-brand="BRAND 04" data-category="OUTER" data-sleeve="長袖" data-color="ベージュ" data-price="28000" data-stock="true">
+          <a href="product-item04.html">
+            <img src="images/man-04.jpg" alt="PRODUCT NAME 04">
+            <p class="product-brand">BRAND NAME 04</p>
+            <h3>PRODUCT NAME 04</h3>
+            <p class="product-price">¥28,000</p>
+          </a>
+        </article>
+      </div>
+    </main>
   </div>
 </div>
 
 <!-- FOOTER -->
 <footer class="footer">
-
   <div class="footer-information">
-
-    <div class="footer-info-item">
-      <h3>CONTACTS</h3>
-      <a href="mailto:info@selectshop.jp">info@selectshop.jp</a>
-      <p>000-000-0000</p>
-    </div>
-
-    <div class="footer-info-item">
-      <h3>SOCIAL MEDIA</h3>
-      <a href="#">INSTAGRAM</a>
-      <a href="#">FACEBOOK</a>
-    </div>
-
-    <div class="footer-info-item">
-      <h3>TAKE THE FIRST STEP</h3>
-      <a href="#">CONTACT US ↗</a>
-    </div>
-
-    <div class="footer-info-item">
-      <h3>OPENING HOURS</h3>
-      <p>10:00 - 19:00</p>
-      <p>CLOSED : WEDNESDAY</p>
-    </div>
-
+    <div class="footer-info-item"><h3>CONTACTS</h3><a href="mailto:info@selectshop.jp">info@selectshop.jp</a><p>000-000-0000</p></div>
+    <div class="footer-info-item"><h3>SOCIAL MEDIA</h3><a href="#">INSTAGRAM</a><a href="#">FACEBOOK</a></div>
+    <div class="footer-info-item"><h3>TAKE THE FIRST STEP</h3><a href="#">CONTACT US ↗</a></div>
+    <div class="footer-info-item"><h3>OPENING HOURS</h3><p>10:00 - 19:00</p><p>CLOSED : WEDNESDAY</p></div>
   </div>
-
-  <div class="footer-big-logo">
-    <a href="#">SELECT SHOP</a>
-  </div>
-
+  <div class="footer-big-logo"><a href="#">SELECT SHOP</a></div>
   <div class="footer-bottom">
     <p>© SELECT SHOP. ALL RIGHTS RESERVED.</p>
-
-    <div class="footer-bottom-links">
-      <a href="#">PRIVACY POLICY</a>
-      <a href="#">SHOPPING GUIDE</a>
-      <a href="#">CONTACT</a>
-    </div>
+    <div class="footer-bottom-links"><a href="#">PRIVACY POLICY</a><a href="#">SHOPPING GUIDE</a><a href="#">CONTACT</a></div>
   </div>
-
 </footer>
 <div class="category-cursor" aria-hidden="true"></div>
 
-<!-- SEARCH SCREEN -->
+<!-- SEARCH MODAL -->
 <div class="search-screen" id="search-screen" aria-hidden="true">
   <div class="search-screen-inner">
-
     <div class="search-screen-top">
       <p class="search-screen-label">SEARCH</p>
-      <button type="button" class="search-close" aria-label="検索を閉じる">
-        <span></span>
-        <span></span>
-      </button>
+      <button type="button" class="search-close" aria-label="検索を閉じる"><span></span><span></span></button>
     </div>
-
     <form class="search-form">
-      <svg class="search-form-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.8" cy="10.8" r="6.8"/>
-        <path d="m16 16 5 5"/>
-      </svg>
-
-      <input
-        type="search"
-        id="product-search-input"
-        class="search-input"
-        placeholder="商品名・ブランド名で検索"
-        autocomplete="off"
-      >
-
+      <svg class="search-form-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="product-search-input" class="search-input" placeholder="商品名・ブランド名で検索" autocomplete="off">
       <button type="button" class="search-clear">CLEAR</button>
     </form>
-
-    <div class="search-result-heading">
-      <p class="search-result-label">SEARCH RESULTS</p>
-      <span class="search-result-count"></span>
-    </div>
-
+    <div class="search-result-heading"><p class="search-result-label">SEARCH RESULTS</p><span class="search-result-count"></span></div>
     <div class="search-suggestions" id="search-suggestions"></div>
-
   </div>
 </div>
+
+<!-- AUTH MODAL -->
 <section class="auth-screen" id="auth-screen" aria-hidden="true" aria-label="ログイン">
   <div class="auth-screen-inner">
     <div class="auth-screen-top">
@@ -406,40 +310,14 @@
         <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-mode="login">LOGIN</button>
         <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="signup">SIGN UP</button>
       </div>
-      <button type="button" class="auth-close" aria-label="ログイン画面を閉じる">
-        <span></span><span></span>
-      </button>
+      <button type="button" class="auth-close" aria-label="ログイン画面を閉じる"><span></span><span></span></button>
     </div>
-
     <form class="auth-form" id="auth-form" novalidate>
-      <div class="auth-field auth-name-field">
-        <label for="auth-name">NAME</label>
-        <input id="auth-name" type="text" autocomplete="name" placeholder="山田 太郎">
-      </div>
-
-      <div class="auth-field">
-        <label for="auth-email">EMAIL</label>
-        <input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com">
-      </div>
-
-      <div class="auth-field">
-        <label for="auth-password">PASSWORD</label>
-        <div class="auth-password-wrap">
-          <input id="auth-password" type="password" autocomplete="current-password" required placeholder="••••••••">
-          <button type="button" class="auth-toggle-pw" aria-label="パスワードを表示">SHOW</button>
-        </div>
-      </div>
-
-      <div class="auth-meta">
-        <label class="auth-remember">
-          <input type="checkbox" id="auth-remember">
-          <span>ログイン状態を保持</span>
-        </label>
-        <button type="button" class="auth-link-btn" id="auth-reset-btn">パスワードをお忘れですか？</button>
-      </div>
-
+      <div class="auth-field auth-name-field"><label for="auth-name">NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="山田 太郎"></div>
+      <div class="auth-field"><label for="auth-email">EMAIL</label><input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <div class="auth-field"><label for="auth-password">PASSWORD</label><div class="auth-password-wrap"><input id="auth-password" type="password" autocomplete="current-password" required placeholder="••••••••"><button type="button" class="auth-toggle-pw" aria-label="パスワードを表示">SHOW</button></div></div>
+      <div class="auth-meta"><label class="auth-remember"><input type="checkbox" id="auth-remember"><span>ログイン状態を保持</span></label><button type="button" class="auth-link-btn" id="auth-reset-btn">パスワードをお忘れですか？</button></div>
       <p class="auth-message" role="status" aria-live="polite"></p>
-
       <button type="submit" class="auth-submit" id="auth-submit">SIGN IN</button>
     </form>
   </div>

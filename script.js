@@ -1437,3 +1437,67 @@ document.addEventListener("DOMContentLoaded", () => {
     notify(!active ? "お気に入りに追加しました" : "お気に入りから削除しました");
   });
 });
+
+/* ===== Added: MAN / WOMAN Sort Dropdown ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const sortWrap = document.getElementById("man-sort");
+  const sortToggle = document.getElementById("man-sort-toggle");
+  const sortLabel = document.getElementById("man-sort-label");
+  const sortOptions = document.querySelectorAll(".man-sort-option");
+  const productGrid =
+    document.getElementById("product-grid") ||
+    document.querySelector(".main-content .product-grid");
+
+  if (!sortWrap || !sortToggle || !productGrid || sortWrap.dataset.sortBound === "true") {
+    return;
+  }
+  sortWrap.dataset.sortBound = "true";
+
+  const items = Array.from(productGrid.querySelectorAll(".product-item"));
+  items.forEach((item, index) => {
+    if (!item.dataset.newestOrder) {
+      item.dataset.newestOrder = String(index);
+    }
+  });
+
+  const getPrice = (el) => {
+    const priceText = el.querySelector(".product-price")?.textContent || "0";
+    return Number(el.dataset.price || priceText.replace(/[^\d]/g, "")) || 0;
+  };
+
+  const setSortOpen = (open) => {
+    sortWrap.classList.toggle("is-open", open);
+    sortToggle.setAttribute("aria-expanded", String(open));
+  };
+
+  sortToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = sortWrap.classList.contains("is-open");
+    setSortOpen(!isOpen);
+  });
+
+  sortOptions.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.sort;
+
+      sortOptions.forEach((opt) => opt.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      if (sortLabel) sortLabel.textContent = btn.textContent;
+
+      const sorted = Array.from(productGrid.querySelectorAll(".product-item")).sort((a, b) => {
+        if (mode === "price-desc") return getPrice(b) - getPrice(a);
+        if (mode === "price-asc") return getPrice(a) - getPrice(b);
+        return Number(a.dataset.newestOrder) - Number(b.dataset.newestOrder);
+      });
+
+      sorted.forEach((item) => productGrid.appendChild(item));
+      setSortOpen(false);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!sortWrap.contains(e.target)) {
+      setSortOpen(false);
+    }
+  });
+});
