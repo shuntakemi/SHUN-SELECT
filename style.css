@@ -3439,3 +3439,38 @@ body.auth-is-open {
   font-weight: 600;
   color: #111111;
 }
+
+.pdp-wish-btn {
+  width: 152px; /* 追加前・後で収まる幅に固定（必要に応じて調整） */
+  padding: 15px 16px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 767px) {
+  .man-filter-trigger,
+  .man-products-toolbar {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .man-mobile-active-filters {
+    position: sticky;
+    top: 64px; /* .header の高さと合わせる */
+    z-index: 1000;
+    transition: top 0.25s ease, transform 0.25s ease;
+  }
+
+  .header.is-hidden ~ .page-layout .man-mobile-active-filters,
+  .man-mobile-active-filters.is-hidden {
+    top: 0;
+    transform: translateY(-100%);
+  }
+}

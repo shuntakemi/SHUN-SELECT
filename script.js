@@ -141,6 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const mainHeader = document.querySelector(".header");
   const sidebar = document.querySelector(".sidebar");
+  const mobileFilterBar = document.querySelector(".man-mobile-active-filters");
 
   const mobileQuery = window.matchMedia("(max-width: 767px)");
 
@@ -152,11 +153,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function showHeader() {
       mainHeader.classList.remove("is-hidden");
       sidebar?.classList.remove("is-header-hidden");
+      mobileFilterBar?.classList.remove("is-hidden");
     }
 
     function hideHeader() {
       mainHeader.classList.add("is-hidden");
       sidebar?.classList.add("is-header-hidden");
+      mobileFilterBar?.classList.add("is-hidden");
     }
 
     function resetScrollControl() {
@@ -1498,6 +1501,84 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     if (!sortWrap.contains(e.target)) {
       setSortOpen(false);
+    }
+  });
+});
+
+/* =========================================
+   DYNAMIC BREADCRUMB (閲覧履歴ベース)
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const breadcrumb = document.querySelector(".man-breadcrumb");
+  if (!breadcrumb) return;
+
+  const TRAIL_KEY = "selectShopBreadcrumbTrail";
+  const MAX_DEPTH = 4; // 表示する最大階層数（長くなりすぎるのを防ぐ）
+
+  // 現在のページ情報（URLと表示名）
+  const currentUrl = location.pathname.split("/").pop() || "index.html";
+  const currentTitleEl = breadcrumb.querySelector(".breadcrumb-current");
+  const currentLabel = currentTitleEl
+    ? currentTitleEl.textContent.trim()
+    : document.title.split("|")[0].trim();
+
+  // 保存されている履歴を読み込む
+  let trail = [];
+  try {
+    trail = JSON.parse(sessionStorage.getItem(TRAIL_KEY) || "[]");
+  } catch {
+    trail = [];
+  }
+
+  // HOMEに戻ったらリセット
+  if (currentUrl === "index.html" || currentUrl === "") {
+    trail = [{ url: "index.html", label: "HOME" }];
+  } else {
+    // 履歴の先頭がHOMEでなければ補う（直接商品ページを開いた場合など）
+    if (!trail.length || trail[0].url !== "index.html") {
+      trail = [{ url: "index.html", label: "HOME" }];
+    }
+
+    // すでに履歴にあるページに戻った場合は、そこまで切り詰める
+    const existingIndex = trail.findIndex(item => item.url === currentUrl);
+    if (existingIndex !== -1) {
+      trail = trail.slice(0, existingIndex + 1);
+    } else {
+      trail.push({ url: currentUrl, label: currentLabel });
+    }
+
+    // 長くなりすぎないように調整（HOMEは残して後ろから残す）
+    if (trail.length > MAX_DEPTH) {
+      trail = [trail[0], ...trail.slice(-(MAX_DEPTH - 1))];
+    }
+  }
+
+  try {
+    sessionStorage.setItem(TRAIL_KEY, JSON.stringify(trail));
+  } catch {}
+
+  // パンくずリストのHTMLを再描画
+  breadcrumb.replaceChildren();
+  trail.forEach((item, index) => {
+    const isLast = index === trail.length - 1;
+
+    if (index > 0) {
+      const sep = document.createElement("span");
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "›";
+      breadcrumb.appendChild(sep);
+    }
+
+    if (isLast) {
+      const current = document.createElement("span");
+      current.className = "breadcrumb-current";
+      current.textContent = item.label;
+      breadcrumb.appendChild(current);
+    } else {
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.label;
+      breadcrumb.appendChild(link);
     }
   });
 });
