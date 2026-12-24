@@ -3303,7 +3303,7 @@ body.auth-is-open {
 
 @media screen and (max-width: 1024px) {
   .product-main {
-    padding-left: 20px;
+    padding-left: 92px;
   }
 
   .product-detail-grid {
@@ -3507,5 +3507,11 @@ body.auth-is-open {
   /* バーと重ならないようにサイドバー（INDEX帯）のsticky位置をずらす */
   .sidebar {
     top: 106px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .header-nav {
+    display: none !important;
   }
 }
