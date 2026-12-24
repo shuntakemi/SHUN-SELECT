@@ -2725,6 +2725,7 @@ body {
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  accent-color: #111;
 }
 
 .auth-link-btn {
