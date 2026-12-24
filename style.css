@@ -3486,3 +3486,25 @@ body.auth-is-open {
   line-height: 1.8;
   color: #666;
 }
+
+@media screen and (max-width: 767px) {
+  /* 商品画像の上のFILTERは非表示のまま */
+  .man-filter-trigger,
+  .man-products-toolbar {
+    display: none !important;
+  }
+
+  /* ヘッダー下のFILTERバーを表示 */
+  .man-mobile-active-filters {
+    display: flex !important;
+    position: sticky;
+    top: 64px;
+    z-index: 1001;
+    background: #fff;
+  }
+
+  /* バーと重ならないようにサイドバー（INDEX帯）のsticky位置をずらす */
+  .sidebar {
+    top: 106px !important;
+  }
+}

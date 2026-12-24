@@ -1505,80 +1505,108 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
 /* =========================================
-   DYNAMIC BREADCRUMB (閲覧履歴ベース)
+   PRODUCT LINK ?from= AUTO ATTACH
 ========================================= */
 document.addEventListener("DOMContentLoaded", () => {
+  const currentFile = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+  const isTargetSource =
+    currentFile === "man.html" ||
+    currentFile === "woman.html" ||
+    /^brands\d{2}\.html$/i.test(currentFile);
+
+  if (!isTargetSource) return;
+
+  // 元の表記（例: BRANDS10.html）を保持
+  const fromValue = location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".product-item a[href]").forEach((link) => {
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || /^https?:/i.test(rawHref)) return;
+
+    const url = new URL(rawHref, document.baseURI);
+    if (url.searchParams.has("from")) return;
+
+    url.searchParams.set("from", fromValue);
+
+    // 同じディレクトリ内の相対パスを維持して書き換え
+    const fileName = url.pathname.split("/").pop();
+    link.setAttribute("href", `${fileName}${url.search}${url.hash}`);
+  });
+});
+
+/* =========================================
+   BREADCRUMB (直前の1件のみ / 履歴保存なし)
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  // 過去の配列履歴が残っていたら掃除
+  try {
+    sessionStorage.removeItem("selectShopBreadcrumbTrail");
+  } catch {}
+
   const breadcrumb = document.querySelector(".man-breadcrumb");
   if (!breadcrumb) return;
 
-  const TRAIL_KEY = "selectShopBreadcrumbTrail";
-  const MAX_DEPTH = 4; // 表示する最大階層数（長くなりすぎるのを防ぐ）
+  const params = new URLSearchParams(location.search);
+  const from = (params.get("from") || "").trim();
+  if (!from) return; // クエリがなければHTMLの固定階層をそのまま維持
 
-  // 現在のページ情報（URLと表示名）
-  const currentUrl = location.pathname.split("/").pop() || "index.html";
-  const currentTitleEl = breadcrumb.querySelector(".breadcrumb-current");
-  const currentLabel = currentTitleEl
-    ? currentTitleEl.textContent.trim()
-    : document.title.split("|")[0].trim();
+  const currentText =
+    breadcrumb.querySelector(".breadcrumb-current")?.textContent?.trim() ||
+    document.querySelector(".pdp-title, h1")?.textContent?.trim() ||
+    "PRODUCT";
 
-  // 保存されている履歴を読み込む
-  let trail = [];
-  try {
-    trail = JSON.parse(sessionStorage.getItem(TRAIL_KEY) || "[]");
-  } catch {
-    trail = [];
-  }
-
-  // HOMEに戻ったらリセット
-  if (currentUrl === "index.html" || currentUrl === "") {
-    trail = [{ url: "index.html", label: "HOME" }];
+  let trail = null;
+  if (from === "MAN.html") {
+    trail = [{ label: "MAN", href: "MAN.html" }];
+  } else if (from === "WOMAN.html") {
+    trail = [{ label: "WOMAN", href: "WOMAN.html" }];
   } else {
-    // 履歴の先頭がHOMEでなければ補う（直接商品ページを開いた場合など）
-    if (!trail.length || trail[0].url !== "index.html") {
-      trail = [{ url: "index.html", label: "HOME" }];
-    }
-
-    // すでに履歴にあるページに戻った場合は、そこまで切り詰める
-    const existingIndex = trail.findIndex(item => item.url === currentUrl);
-    if (existingIndex !== -1) {
-      trail = trail.slice(0, existingIndex + 1);
-    } else {
-      trail.push({ url: currentUrl, label: currentLabel });
-    }
-
-    // 長くなりすぎないように調整（HOMEは残して後ろから残す）
-    if (trail.length > MAX_DEPTH) {
-      trail = [trail[0], ...trail.slice(-(MAX_DEPTH - 1))];
+    const brandMatch = from.match(/^BRANDS(\d{2})\.html$/i);
+    if (brandMatch) {
+      const num = brandMatch[1];
+      trail = [
+        { label: "BRAND", href: null },
+        { label: `BRAND ${num}`, href: `BRANDS${num}.html` },
+      ];
     }
   }
 
-  try {
-    sessionStorage.setItem(TRAIL_KEY, JSON.stringify(trail));
-  } catch {}
+  if (!trail) return;
 
-  // パンくずリストのHTMLを再描画
   breadcrumb.replaceChildren();
-  trail.forEach((item, index) => {
-    const isLast = index === trail.length - 1;
 
-    if (index > 0) {
-      const sep = document.createElement("span");
-      sep.setAttribute("aria-hidden", "true");
-      sep.textContent = "›";
-      breadcrumb.appendChild(sep);
-    }
+  const appendSep = () => {
+    const sep = document.createElement("span");
+    sep.setAttribute("aria-hidden", "true");
+    sep.textContent = "›";
+    breadcrumb.appendChild(sep);
+  };
 
-    if (isLast) {
-      const current = document.createElement("span");
-      current.className = "breadcrumb-current";
-      current.textContent = item.label;
-      breadcrumb.appendChild(current);
+  const homeLink = document.createElement("a");
+  homeLink.href = "index.html";
+  homeLink.textContent = "HOME";
+  breadcrumb.appendChild(homeLink);
+
+  trail.forEach((item) => {
+    appendSep();
+    if (item.href) {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.textContent = item.label;
+      breadcrumb.appendChild(a);
     } else {
-      const link = document.createElement("a");
-      link.href = item.url;
-      link.textContent = item.label;
-      breadcrumb.appendChild(link);
+      const span = document.createElement("span");
+      span.textContent = item.label;
+      breadcrumb.appendChild(span);
     }
   });
+
+  appendSep();
+  const current = document.createElement("span");
+  current.className = "breadcrumb-current";
+  current.textContent = currentText;
+  breadcrumb.appendChild(current);
 });
