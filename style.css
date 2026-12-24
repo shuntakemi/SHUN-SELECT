@@ -3515,3 +3515,219 @@ body.auth-is-open {
     display: none !important;
   }
 }
+
+.styling-meta {
+  margin-top: 4px;
+  color: #888;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.styling-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.styling-tag {
+  padding: 2px 6px;
+  border: 1px solid #ddd;
+  color: #555;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+@media screen and (max-width: 767px) {
+  body.styling-page .man-mobile-active-filters {
+    display: flex !important;
+    position: sticky;
+    top: 64px;
+    z-index: 1001;
+  }
+}
+
+/* =========================================
+   STYLING FILTER TAG CLOUD (#○○)
+========================================= */
+.man-filter-panel .styling-tag-cloud {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.styling-filter-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.styling-filter-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.styling-filter-chip span {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.styling-filter-chip:hover span {
+  border-color: #111;
+}
+
+.styling-filter-chip input[type="checkbox"]:checked + span {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+/* モバイルの選択中チップにも # を付けたい場合は JS 側で対応 */
+
+/* =========================================
+   STYLING DETAIL PAGE (STYLING01.html)
+========================================= */
+.styling-detail-meta {
+  margin-top: 18px;
+}
+
+.styling-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.styling-detail-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  color: #333;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.styling-detail-tag:hover {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.styling-wearing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.styling-wearing-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+  transition: opacity 0.2s ease;
+}
+
+.styling-wearing-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.styling-wearing-item:hover {
+  opacity: 0.65;
+}
+
+.styling-wearing-item img {
+  width: 72px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #f3f3f3;
+}
+
+.styling-wearing-brand {
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.styling-wearing-name {
+  margin-top: 3px;
+  color: #111;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.styling-wearing-price {
+  margin-top: 4px;
+  color: #555;
+  font-size: 11px;
+}
+
+.styling-back-wrap {
+  margin-top: 28px;
+}
+
+.styling-back-link {
+  display: inline-block;
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.styling-back-link:hover {
+  color: #111;
+}
+
+/* =========================================
+   OTHER STYLING (STYLING DETAIL BOTTOM)
+========================================= */
+.styling-more-section {
+  margin-top: 90px;
+  padding-top: 56px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.styling-more-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.styling-more-heading h2 {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  color: #111;
+}
+
+.styling-more-heading p {
+  margin-top: 6px;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.styling-more-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}

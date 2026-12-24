@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STYLING lookbook at SELECT SHOP.">
+  <title>STYLING | SELECT SHOP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="styling-filter.js" defer></script>
+</head>
+<body class="man-page styling-page">
+<div class="site-shell">
+
+  <!-- MOBILE HEADER -->
+  <header class="header man-mobile-header">
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="site-logo"><a href="index.html">SELECT SHOP</a></h1>
+      <div class="header-tools">
+        <button class="search-trigger" type="button" aria-label="検索を開く">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <a href="#" class="login-trigger" aria-label="Login">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="3.5"/>
+            <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="メインメニュー" hidden>
+      <a href="MAN.html">MEN</a>
+      <a href="WOMAN.html">WOMEN</a>
+    </nav>
+  </header>
+
+  <!-- MOBILE ACTIVE FILTER CHIPS -->
+  <div class="man-mobile-active-filters" id="styling-mobile-active-filters">
+    <button type="button" class="man-chip-filter-button" id="styling-chip-filter-button" aria-label="絞り込みを開く">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    </button>
+    <div class="man-mobile-chip-scroll" id="styling-mobile-chip-scroll"></div>
+  </div>
+
+  <div class="page-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="index-logo"><a href="index.html">SELECT SHOP</a></h2>
+        <div class="header-tools">
+          <button class="search-trigger" type="button" aria-label="検索を開く">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          </button>
+          <a href="#" class="login-trigger" aria-label="Login">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="3.5"/>
+              <path d="M4.5 21c.5-4.2 3.4-6.5 7.5-6.5s7 2.3 7.5 6.5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2.8l2.2 12.2h11.8l2-9H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- STYLING FILTER -->
+        <section class="man-filter-panel" id="styling-filter-panel" data-styling-filter aria-label="スタイリング絞り込み">
+          <div class="man-filter-sheet-header">
+            <p class="man-filter-heading">FILTER</p>
+            <button type="button" class="man-filter-close" aria-label="絞り込みを閉じる">×</button>
+          </div>
+          <p class="man-filter-heading">FILTER</p>
+
+          <div class="menu-group man-filter-group is-open">
+            <button class="menu-row menu-expand" type="button" aria-expanded="true">
+              <span class="menu-dot"></span><span class="menu-label">GENDER</span><span class="menu-arrow"></span>
+            </button>
+            <div class="menu-subnav man-filter-options" data-styling-group="gender">
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="MEN"><span>MEN</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="WOMEN"><span>WOMEN</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="UNISEX"><span>UNISEX</span></label>
+            </div>
+          </div>
+
+          <div class="menu-group man-filter-group is-open">
+            <button class="menu-row menu-expand" type="button" aria-expanded="true">
+              <span class="menu-dot"></span><span class="menu-label">HEIGHT</span><span class="menu-arrow"></span>
+            </button>
+            <div class="menu-subnav man-filter-options" data-styling-group="height">
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="150-154"><span>150-154</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="155-159"><span>155-159</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="160-164"><span>160-164</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="165-169"><span>165-169</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="170-174"><span>170-174</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="175-179"><span>175-179</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="180-184"><span>180-184</span></label>
+              <label class="menu-sub-link man-filter-option"><input type="checkbox" value="185-"><span>185-</span></label>
+            </div>
+          </div>
+
+          <div class="menu-group man-filter-group is-open">
+  <button class="menu-row menu-expand" type="button" aria-expanded="true">
+    <span class="menu-dot"></span><span class="menu-label">TAG</span><span class="menu-arrow"></span>
+  </button>
+  <div class="menu-subnav man-filter-options styling-tag-cloud" data-styling-group="tag">
+    <label class="styling-filter-chip"><input type="checkbox" value="MINIMAL"><span>#MINIMAL</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="CASUAL"><span>#CASUAL</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="MODE"><span>#MODE</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="STREET"><span>#STREET</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="CLEAN"><span>#CLEAN</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="LAYERED"><span>#LAYERED</span></label>
+    <label class="styling-filter-chip"><input type="checkbox" value="RELAXED"><span>#RELAXED</span></label>
+  </div>
+</div>
+
+          <button type="button" class="man-filter-search" id="styling-filter-search">SEARCH</button>
+          <button type="button" class="man-filter-clear" id="styling-filter-clear">CLEAR</button>
+        </section>
+
+        <p class="index-title menu-title">MENU</p>
+        <nav class="menu-nav">
+          <a href="MAN.html" class="menu-row"><span class="menu-dot"></span><span class="menu-label">MAN</span></a>
+          <a href="WOMAN.html" class="menu-row"><span class="menu-dot"></span><span class="menu-label">WOMAN</span></a>
+          <a href="STYLING.html" class="menu-row is-current"><span class="menu-dot"></span><span class="menu-label">STYLING</span></a>
+          <div class="menu-group">
+            <button class="menu-row menu-expand" type="button" aria-expanded="false">
+              <span class="menu-dot"></span><span class="menu-label">BRAND</span><span class="menu-arrow"></span>
+            </button>
+            <div class="menu-subnav">
+              <a href="BRANDS01.html" class="menu-sub-link">BRAND 01</a>
+              <a href="BRANDS02.html" class="menu-sub-link">BRAND 02</a>
+              <a href="BRANDS03.html" class="menu-sub-link">BRAND 03</a>
+              <a href="BRANDS04.html" class="menu-sub-link">BRAND 04</a>
+              <a href="BRANDS05.html" class="menu-sub-link">BRAND 05</a>
+              <a href="BRANDS06.html" class="menu-sub-link">BRAND 06</a>
+              <a href="BRANDS07.html" class="menu-sub-link">BRAND 07</a>
+              <a href="BRANDS08.html" class="menu-sub-link">BRAND 08</a>
+              <a href="BRANDS09.html" class="menu-sub-link">BRAND 09</a>
+              <a href="BRANDS10.html" class="menu-sub-link">BRAND 10</a>
+              <a href="BRANDS11.html" class="menu-sub-link">BRAND 11</a>
+              <a href="BRANDS12.html" class="menu-sub-link">BRAND 12</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mobile-shop-info">
+        <p>SHOP NAME</p>
+        <p>〒000-0000 東京都〇〇区〇〇</p>
+        <p>TEL：000-000-0000</p>
+        <p>OPEN：10:00 - 19:00</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="man-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">HOME</a>
+        <span aria-hidden="true">›</span>
+        <span class="breadcrumb-current">STYLING</span>
+      </div>
+
+      <div class="man-page-header">
+        <h1 class="man-page-title">STYLING</h1>
+        <p class="brand-page-desc">スタッフの着用スタイリング一覧です。性別・身長・テイストタグから絞り込めます。</p>
+      </div>
+
+      <div class="man-list-toolbar">
+        <p class="man-result-count" id="styling-result-count">6 STYLES</p>
+      </div>
+
+      <div class="styling-grid" id="styling-grid">
+        <article class="styling-item" data-gender="MEN" data-height="175-179" data-tags="MINIMAL CLEAN">
+          <a href="STYLING01.html">
+            <img src="images/styling-01.jpg" alt="STYLING 01">
+            <p>STYLING 01</p>
+            <p class="styling-meta">MEN / 177cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#MINIMAL</span>
+              <span class="styling-tag">#CLEAN</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="styling-item" data-gender="WOMEN" data-height="160-164" data-tags="CASUAL LAYERED">
+          <a href="STYLING02.html">
+            <img src="images/styling-02.jpg" alt="STYLING 02">
+            <p>STYLING 02</p>
+            <p class="styling-meta">WOMEN / 162cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#CASUAL</span>
+              <span class="styling-tag">#LAYERED</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="styling-item" data-gender="UNISEX" data-height="170-174" data-tags="MODE RELAXED">
+          <a href="STYLING03.html">
+            <img src="images/styling-03.jpg" alt="STYLING 03">
+            <p>STYLING 03</p>
+            <p class="styling-meta">UNISEX / 172cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#MODE</span>
+              <span class="styling-tag">#RELAXED</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="styling-item" data-gender="MEN" data-height="180-184" data-tags="STREET LAYERED">
+          <a href="STYLING04.html">
+            <img src="images/styling-04.jpg" alt="STYLING 04">
+            <p>STYLING 04</p>
+            <p class="styling-meta">MEN / 181cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#STREET</span>
+              <span class="styling-tag">#LAYERED</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="styling-item" data-gender="WOMEN" data-height="155-159" data-tags="CLEAN MINIMAL">
+          <a href="STYLING05.html">
+            <img src="images/styling-01.jpg" alt="STYLING 05">
+            <p>STYLING 05</p>
+            <p class="styling-meta">WOMEN / 157cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#CLEAN</span>
+              <span class="styling-tag">#MINIMAL</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="styling-item" data-gender="MEN" data-height="185-" data-tags="RELAXED CASUAL">
+          <a href="STYLING06.html">
+            <img src="images/styling-02.jpg" alt="STYLING 06">
+            <p>STYLING 06</p>
+            <p class="styling-meta">MEN / 186cm</p>
+            <div class="styling-tags">
+              <span class="styling-tag">#RELAXED</span>
+              <span class="styling-tag">#CASUAL</span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <p class="man-filter-result-empty" id="styling-empty" hidden>条件に一致するスタイリングが見つかりませんでした。</p>
+    </main>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-information">
+    <div class="footer-info-item"><h3>CONTACTS</h3><a href="mailto:info@selectshop.jp">info@selectshop.jp</a><p>000-000-0000</p></div>
+    <div class="footer-info-item"><h3>SOCIAL MEDIA</h3><a href="#">INSTAGRAM</a><a href="#">FACEBOOK</a></div>
+    <div class="footer-info-item"><h3>TAKE THE FIRST STEP</h3><a href="#">CONTACT US ↗</a></div>
+    <div class="footer-info-item"><h3>OPENING HOURS</h3><p>10:00 - 19:00</p><p>CLOSED : WEDNESDAY</p></div>
+  </div>
+  <div class="footer-big-logo"><a href="#">SELECT SHOP</a></div>
+  <div class="footer-bottom">
+    <p>© SELECT SHOP. ALL RIGHTS RESERVED.</p>
+    <div class="footer-bottom-links"><a href="#">PRIVACY POLICY</a><a href="#">SHOPPING GUIDE</a><a href="#">CONTACT</a></div>
+  </div>
+</footer>
+<div class="category-cursor" aria-hidden="true"></div>
+
+<!-- SEARCH MODAL -->
+<div class="search-screen" id="search-screen" aria-hidden="true">
+  <div class="search-screen-inner">
+    <div class="search-screen-top">
+      <p class="search-screen-label">SEARCH</p>
+      <button type="button" class="search-close" aria-label="検索を閉じる"><span></span><span></span></button>
+    </div>
+    <form class="search-form">
+      <svg class="search-form-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="product-search-input" class="search-input" placeholder="商品名・ブランド名で検索" autocomplete="off">
+      <button type="button" class="search-clear">CLEAR</button>
+    </form>
+    <div class="search-result-heading"><p class="search-result-label">SEARCH RESULTS</p><span class="search-result-count"></span></div>
+    <div class="search-suggestions" id="search-suggestions"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<section class="auth-screen" id="auth-screen" aria-hidden="true" aria-label="ログイン">
+  <div class="auth-screen-inner">
+    <div class="auth-screen-top">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-mode="login">LOGIN</button>
+        <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="signup">SIGN UP</button>
+      </div>
+      <button type="button" class="auth-close" aria-label="ログイン画面を閉じる"><span></span><span></span></button>
+    </div>
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="auth-field auth-name-field"><label for="auth-name">NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="山田 太郎"></div>
+      <div class="auth-field"><label for="auth-email">EMAIL</label><input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <div class="auth-field"><label for="auth-password">PASSWORD</label><div class="auth-password-wrap"><input id="auth-password" type="password" autocomplete="current-password" required placeholder="••••••••"><button type="button" class="auth-toggle-pw" aria-label="パスワードを表示">SHOW</button></div></div>
+      <div class="auth-meta"><label class="auth-remember"><input type="checkbox" id="auth-remember"><span>ログイン状態を保持</span></label><button type="button" class="auth-link-btn" id="auth-reset-btn">パスワードをお忘れですか？</button></div>
+      <p class="auth-message" role="status" aria-live="polite"></p>
+      <button type="submit" class="auth-submit" id="auth-submit">SIGN IN</button>
+    </form>
+  </div>
+</section>
+</body>
+</html>

@@ -1610,3 +1610,126 @@ document.addEventListener("DOMContentLoaded", () => {
   current.textContent = currentText;
   breadcrumb.appendChild(current);
 });
+
+/* =========================================
+   STYLING FILTER (GENDER / HEIGHT / TAG)
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const panel = document.querySelector("[data-styling-filter]");
+  const grid = document.getElementById("styling-grid");
+  if (!panel || !grid) return;
+
+  panel.addEventListener("click", event => {
+    event.stopPropagation();
+  });
+
+  const cards = Array.from(grid.querySelectorAll(".styling-item"));
+  const countEl = document.getElementById("styling-result-count");
+  const emptyEl = document.getElementById("styling-empty");
+  const searchBtn = document.getElementById("styling-filter-search");
+  const clearBtn = document.getElementById("styling-filter-clear");
+  const closeBtn = panel.querySelector(".man-filter-close");
+  const chipBtn = document.getElementById("styling-chip-filter-button");
+  const chipScroll = document.getElementById("styling-mobile-chip-scroll");
+
+  const inputs = {
+    gender: Array.from(panel.querySelectorAll('[data-styling-group="gender"] input[type="checkbox"]')),
+    height: Array.from(panel.querySelectorAll('[data-styling-group="height"] input[type="checkbox"]')),
+    tag: Array.from(panel.querySelectorAll('[data-styling-group="tag"] input[type="checkbox"]')),
+  };
+
+  const getSelected = group => inputs[group].filter(el => el.checked).map(el => el.value);
+
+  const applyFilter = () => {
+    const genders = getSelected("gender");
+    const heights = getSelected("height");
+    const tags = getSelected("tag");
+
+    let hits = 0;
+    cards.forEach(card => {
+      const cardGender = card.dataset.gender || "";
+      const cardHeight = card.dataset.height || "";
+      const cardTags = (card.dataset.tags || "").split(/\s+/).filter(Boolean);
+
+      const genderOk = genders.length === 0 || genders.includes(cardGender);
+      const heightOk = heights.length === 0 || heights.includes(cardHeight);
+      const tagOk = tags.length === 0 || tags.some(t => cardTags.includes(t));
+      const show = genderOk && heightOk && tagOk;
+
+      card.hidden = !show;
+      if (show) hits += 1;
+    });
+
+    if (countEl) countEl.textContent = `${hits} STYLES`;
+    if (emptyEl) emptyEl.hidden = hits !== 0;
+  };
+
+  const renderChips = () => {
+    if (!chipScroll) return;
+    chipScroll.replaceChildren();
+
+    Object.entries(inputs).forEach(([group, list]) => {
+      list.forEach(input => {
+        if (!input.checked) return;
+        const chip = document.createElement("span");
+        chip.className = "man-filter-chip";
+
+        const label = document.createElement("span");
+        label.textContent =
+  group === "height"
+    ? `${input.value}cm`
+    : group === "tag"
+      ? `#${input.value}`
+      : input.value;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `${input.value}を解除`);
+        btn.textContent = "×";
+        btn.addEventListener("click", () => {
+          input.checked = false;
+          applyFilter();
+          renderChips();
+        });
+
+        chip.append(label, btn);
+        chipScroll.appendChild(chip);
+      });
+    });
+  };
+
+  Object.values(inputs).forEach(list => {
+    list.forEach(input => {
+      input.addEventListener("change", () => {
+        applyFilter();
+        renderChips();
+      });
+    });
+  });
+
+  searchBtn?.addEventListener("click", () => {
+    applyFilter();
+    renderChips();
+    document.body.classList.remove("man-filter-open");
+  });
+
+  clearBtn?.addEventListener("click", () => {
+    Object.values(inputs).forEach(list => list.forEach(el => { el.checked = false; }));
+    applyFilter();
+    renderChips();
+  });
+
+  chipBtn?.addEventListener("click", event => {
+    event.stopPropagation();
+    document.body.classList.remove("mobile-menu-open");
+    document.body.classList.add("man-filter-open");
+  });
+
+  closeBtn?.addEventListener("click", event => {
+    event.stopPropagation();
+    document.body.classList.remove("man-filter-open");
+  });
+
+  applyFilter();
+  renderChips();
+});
