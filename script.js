@@ -1742,3 +1742,38 @@ document.addEventListener("DOMContentLoaded", () => {
   applyFilter();
   renderChips();
 });
+
+// =========================================
+// MOBILE NEWS TICKER PUSH-OUT WITH HEADER/INDEX
+// =========================================
+(() => {
+  const ticker = document.querySelector(".news-ticker");
+  const header = document.querySelector(".header");
+  const sidebar = document.querySelector(".sidebar");
+  if (!ticker || !header || !sidebar) return;
+
+  const mq = window.matchMedia("(max-width: 767px)");
+  const updateTickerPush = () => {
+    if (!mq.matches || document.body.classList.contains("mobile-menu-open")) {
+      ticker.classList.remove("is-hidden");
+      header.classList.remove("is-hidden");
+      return;
+    }
+
+    const headerRect = header.getBoundingClientRect();
+    const sidebarRect = sidebar.getBoundingClientRect();
+    const isTouching = sidebarRect.top <= headerRect.bottom + 2;
+
+    if (isTouching) {
+      ticker.classList.add("is-hidden");
+      header.classList.add("is-hidden");
+    } else {
+      ticker.classList.remove("is-hidden");
+      header.classList.remove("is-hidden");
+    }
+  };
+
+  window.addEventListener("scroll", updateTickerPush, { passive: true });
+  window.addEventListener("resize", updateTickerPush);
+  updateTickerPush();
+})();
