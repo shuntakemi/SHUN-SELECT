@@ -146,31 +146,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileQuery = window.matchMedia("(max-width: 767px)");
 
   if (mainHeader) {
-    let lastScrollY = window.scrollY;
+    let lastScrollY = Math.max(0, window.scrollY);
     let accumulatedDelta = 0;
     let currentDirection = 0;
+    let isHeaderHidden = false;
+    let ticking = false;
 
-    function showHeader() {
-      mainHeader.classList.remove("is-hidden");
-      sidebar?.classList.remove("is-header-hidden");
-      mobileFilterBar?.classList.remove("is-hidden");
-    }
+    function syncHeaderState(hidden) {
+      if (isHeaderHidden === hidden) return;
+      isHeaderHidden = hidden;
 
-    function hideHeader() {
-      mainHeader.classList.add("is-hidden");
-      sidebar?.classList.add("is-header-hidden");
-      mobileFilterBar?.classList.add("is-hidden");
+      mainHeader.classList.toggle("is-hidden", hidden);
+      sidebar?.classList.toggle("is-header-hidden", hidden);
+      mobileFilterBar?.classList.toggle("is-hidden", hidden);
     }
 
     function resetScrollControl() {
-      showHeader();
+      syncHeaderState(false);
       accumulatedDelta = 0;
       currentDirection = 0;
-      lastScrollY = window.scrollY;
+      lastScrollY = Math.max(0, window.scrollY);
     }
 
-    function handleScroll() {
-      const currentScrollY = window.scrollY;
+    function updateHeaderOnScroll() {
+      ticking = false;
+
+      const currentScrollY = Math.max(0, window.scrollY);
 
       // PCでは常にヘッダーを表示
       if (!mobileQuery.matches) {
@@ -178,27 +179,32 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // ページ最上部では必ずヘッダーを表示
+      // ページ最上部・オーバースクロール時は必ず表示
       if (currentScrollY <= 5) {
-        showHeader();
-        accumulatedDelta = 0;
-        currentDirection = 0;
-        lastScrollY = currentScrollY;
+        resetScrollControl();
         return;
       }
 
-      // INDEXがヘッダー位置に到達するまでは表示
+      // INDEXがヘッダー直下に到達するまでは隠さない（ボトムシート化されているページは除外）
       if (sidebar) {
-        const headerHeight = mainHeader.offsetHeight;
-        const sidebarTop = sidebar.getBoundingClientRect().top;
-        const isConnected = sidebarTop <= headerHeight + 2;
+        const sidebarStyle = window.getComputedStyle(sidebar);
+        const isTopStickySidebar =
+          sidebarStyle.position === "sticky" &&
+          sidebar.getBoundingClientRect().height < window.innerHeight * 0.5;
 
-        if (!isConnected) {
-          showHeader();
-          accumulatedDelta = 0;
-          currentDirection = 0;
-          lastScrollY = currentScrollY;
-          return;
+        if (isTopStickySidebar) {
+          const headerHeight = mainHeader.offsetHeight || 64;
+          const sidebarTop = sidebar.getBoundingClientRect().top;
+          const currentOffset = isHeaderHidden ? headerHeight : 0;
+          const isConnected = sidebarTop <= headerHeight + currentOffset + 2;
+
+          if (!isConnected) {
+            syncHeaderState(false);
+            accumulatedDelta = 0;
+            currentDirection = 0;
+            lastScrollY = currentScrollY;
+            return;
+          }
         }
       }
 
@@ -216,14 +222,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       accumulatedDelta += difference;
 
-      // 下方向に8px以上スクロールしたら隠す
-      if (accumulatedDelta >= 8) {
-        hideHeader();
+      if (accumulatedDelta >= 16) {
+        syncHeaderState(true);
+      } else if (accumulatedDelta <= -16) {
+        syncHeaderState(false);
       }
+    }
 
-      // 上方向に8px以上スクロールしたら表示
-      if (accumulatedDelta <= -8) {
-        showHeader();
+    function handleScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateHeaderOnScroll);
       }
     }
 
@@ -233,10 +242,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("resize", () => {
       resetScrollControl();
-      handleScroll();
+      updateHeaderOnScroll();
     });
 
-    handleScroll();
+    updateHeaderOnScroll();
   }
 
 
