@@ -3843,16 +3843,29 @@ body.auth-is-open {
     transform: translateY(-100%);
   }
 
-  .header {
+  /* お知らせバーがあるページ（index）だけヘッダーを下げる */
+  .news-ticker ~ .header {
     top: var(--mobile-ticker-h) !important;
   }
 
-  .header.is-hidden {
-    transform: translateY(calc(-1 * var(--mobile-ticker-h)));
+  .news-ticker ~ .header.is-hidden {
+    transform: translateY(-100%);
   }
 
   .news-ticker-item {
     padding-right: 36px;
     font-size: 9px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  /* index：INDEXの帯を「お知らせバー＋ヘッダー」の下に固定 */
+  body:not(.mobile-menu-open) .news-ticker ~ .page-layout .sidebar {
+    top: calc(var(--mobile-ticker-h) + var(--mobile-header-h)) !important;
+  }
+
+  /* INDEXから移動したとき、見出しが帯の下に隠れないようにする */
+  .news-ticker ~ .page-layout :is(#new-arrivals, #brands, #styling, #brand-list) {
+    scroll-margin-top: 130px;
   }
 }

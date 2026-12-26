@@ -196,7 +196,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const headerHeight = mainHeader.offsetHeight || 64;
           const sidebarTop = sidebar.getBoundingClientRect().top;
           const currentOffset = isHeaderHidden ? headerHeight : 0;
-          const isConnected = sidebarTop <= headerHeight + currentOffset + 2;
+          const stickyTop = parseFloat(window.getComputedStyle(mainHeader).top) || 0;
+          const isConnected = sidebarTop <= stickyTop + headerHeight + currentOffset + 2;
 
           if (!isConnected) {
             syncHeaderState(false);
