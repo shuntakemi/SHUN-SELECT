@@ -3869,3 +3869,24 @@ body.auth-is-open {
     scroll-margin-top: 130px;
   }
 }
+
+/* MENU：全ページでヘッダーのすぐ下から表示 */
+@media screen and (max-width: 767px) {
+  html body.mobile-menu-open.mobile-menu-open .site-shell .sidebar {
+    top: var(--mobile-header-h) !important;
+    height: calc(100vh - var(--mobile-header-h)) !important;
+    height: calc(100dvh - var(--mobile-header-h)) !important;
+    padding-top: 20px !important;
+    transform: none !important;
+  }
+
+  /* MENUを開いている間はニュースの帯を隠し、ヘッダーを一番上へ */
+  body.mobile-menu-open .news-ticker {
+    display: none !important;
+  }
+
+  body.mobile-menu-open .site-shell .header {
+    top: 0 !important;
+    transform: none !important;
+  }
+}
