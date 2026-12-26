@@ -3890,3 +3890,32 @@ body.auth-is-open {
     transform: none !important;
   }
 }
+
+/* PC：サイドバーのスクロール範囲（上端・下端）が見えるようにする */
+@media screen and (min-width: 768px) {
+  .sidebar .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #777 #e8e8e8;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    .sidebar .sidebar-scroll {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .sidebar .sidebar-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar .sidebar-scroll::-webkit-scrollbar-track {
+      background: #e8e8e8;
+      border-radius: 3px;
+    }
+
+    .sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #777;
+      border-radius: 3px;
+    }
+  }
+}
