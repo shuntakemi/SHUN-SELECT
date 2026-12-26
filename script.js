@@ -1781,3 +1781,24 @@ document.addEventListener("DOMContentLoaded", () => {
   applyFilter();
   renderChips();
 });
+/* PC：サイドバーの下端が画面内に収まるようにして、メニューの最後まで届かせる（index以外） */
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar");
+  if (!sidebar || document.querySelector(".news-ticker")) return;
+
+  const desktop = window.matchMedia("(min-width: 768px)");
+
+  function fitSidebar() {
+    if (!desktop.matches) {
+      sidebar.style.height = "";
+      return;
+    }
+    const top = Math.max(sidebar.getBoundingClientRect().top, 40);
+    sidebar.style.height = `${Math.min(window.innerHeight - 80, window.innerHeight - top - 20)}px`;
+  }
+
+  window.addEventListener("scroll", fitSidebar, { passive: true });
+  window.addEventListener("resize", fitSidebar);
+  window.addEventListener("load", fitSidebar);
+  fitSidebar();
+});
