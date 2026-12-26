@@ -789,9 +789,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const productCards = Array.from(document.querySelectorAll(".product-item"));
+  const genderChecks = filterPanel.querySelectorAll('[data-filter-group="gender"] input[type="checkbox"]');
   const brandChecks = filterPanel.querySelectorAll('[data-filter-group="brand"] input[type="checkbox"]');
   const categoryChecks = filterPanel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
   const sleeveChecks = filterPanel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
+  const wearTypeChecks = filterPanel.querySelectorAll('[data-filter-group="wear-type"] input[type="checkbox"]');
   const colorChecks = filterPanel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minPrice = document.getElementById("min-price");
   const maxPrice = document.getElementById("max-price");
@@ -805,6 +807,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterCloseButton = filterPanel.querySelector(".man-filter-close");
 
   function applyFilters() {
+    const selectedGenders = Array.from(genderChecks).filter(check => check.checked).map(check => check.value);
     const selectedBrands = Array.from(brandChecks)
       .filter(check => check.checked)
       .map(check => check.value);
@@ -812,6 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(check => check.checked)
       .map(check => check.value);
     const selectedSleeves = Array.from(sleeveChecks).filter(check => check.checked).map(check => check.value);
+    const selectedWearTypes = Array.from(wearTypeChecks).filter(check => check.checked).map(check => check.value);
     const selectedColors = Array.from(colorChecks).filter(check => check.checked).map(check => check.value);
 
     const min = minPrice && minPrice.value !== "" ? Number(minPrice.value) : 0;
@@ -820,20 +824,24 @@ document.addEventListener("DOMContentLoaded", () => {
     let hits = 0;
 
     productCards.forEach(card => {
+      const gender = card.dataset.gender || "";
       const brand = card.dataset.brand || "";
       const category = card.dataset.category || "";
       const sleeve = card.dataset.sleeve || "";
+      const wearType = card.dataset.wearType || "";
       const color = card.dataset.color || "";
       const price = Number(card.dataset.price);
       const inStock = card.dataset.stock === "true";
 
+      const genderMatch = selectedGenders.length === 0 || selectedGenders.includes(gender);
       const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(brand);
       const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(category);
       const sleeveMatch = selectedSleeves.length === 0 || selectedSleeves.includes(sleeve);
+      const wearTypeMatch = selectedWearTypes.length === 0 || selectedWearTypes.includes(wearType);
       const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
       const priceMatch = Number.isFinite(price) && price >= min && price <= max;
       const stockMatch = !onlyInStock || inStock;
-      const show = brandMatch && categoryMatch && sleeveMatch && colorMatch && priceMatch && stockMatch;
+      const show = genderMatch && brandMatch && categoryMatch && sleeveMatch && wearTypeMatch && colorMatch && priceMatch && stockMatch;
 
       card.classList.toggle("filter-hidden", !show);
       if (show) hits++;
@@ -849,9 +857,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   clearButton?.addEventListener("click", () => {
+    genderChecks.forEach(check => check.checked = false);
     brandChecks.forEach(check => check.checked = false);
     categoryChecks.forEach(check => check.checked = false);
     sleeveChecks.forEach(check => check.checked = false);
+    wearTypeChecks.forEach(check => check.checked = false);
     colorChecks.forEach(check => check.checked = false);
     if (minPrice) minPrice.value = "";
     if (maxPrice) maxPrice.value = "";
@@ -886,9 +896,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const chipScroll = document.getElementById("man-mobile-chip-scroll");
   if (!panel || !chipBar || !chipScroll) return;
 
+  const genders = panel.querySelectorAll('[data-filter-group="gender"] input[type="checkbox"]');
   const brands = panel.querySelectorAll('[data-filter-group="brand"] input[type="checkbox"]');
   const categories = panel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
   const sleeves = panel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
+  const wearTypes = panel.querySelectorAll('[data-filter-group="wear-type"] input[type="checkbox"]');
   const colors = panel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minInput = document.getElementById("min-price");
   const maxInput = document.getElementById("max-price");
@@ -911,6 +923,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderChips() {
     chipScroll.replaceChildren();
+    genders.forEach(input => {
+      if (input.checked) {
+        addChip(input.value, () => {
+          input.checked = false;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          renderChips();
+        });
+      }
+    });
     brands.forEach(input => {
       if (input.checked) {
         addChip(input.value, () => {
@@ -930,6 +951,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     sleeves.forEach(input => {
+      if (input.checked) {
+        addChip(input.value, () => {
+          input.checked = false;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          renderChips();
+        });
+      }
+    });
+    wearTypes.forEach(input => {
       if (input.checked) {
         addChip(input.value, () => {
           input.checked = false;
@@ -967,9 +997,11 @@ document.addEventListener("DOMContentLoaded", () => {
     chipBar.classList.toggle("has-chips", chipScroll.children.length > 0);
   }
 
+  genders.forEach(input => input.addEventListener("change", renderChips));
   brands.forEach(input => input.addEventListener("change", renderChips));
   categories.forEach(input => input.addEventListener("change", renderChips));
   sleeves.forEach(input => input.addEventListener("change", renderChips));
+  wearTypes.forEach(input => input.addEventListener("change", renderChips));
   colors.forEach(input => input.addEventListener("change", renderChips));
   minInput?.addEventListener("input", renderChips);
   maxInput?.addEventListener("input", renderChips);
@@ -1524,6 +1556,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const isTargetSource =
     currentFile === "man.html" ||
     currentFile === "woman.html" ||
+    currentFile === "wear.html" ||
     /^brands\d{2}\.html$/i.test(currentFile);
 
   if (!isTargetSource) return;
@@ -1572,6 +1605,11 @@ document.addEventListener("DOMContentLoaded", () => {
     trail = [{ label: "MAN", href: "MAN.html" }];
   } else if (from === "WOMAN.html") {
     trail = [{ label: "WOMAN", href: "WOMAN.html" }];
+  } else if (from === "WEAR.html") {
+    trail = [
+      { label: "CATEGORY", href: null },
+      { label: "WEAR", href: "WEAR.html" },
+    ];
   } else {
     const brandMatch = from.match(/^BRANDS(\d{2})\.html$/i);
     if (brandMatch) {
@@ -1742,38 +1780,3 @@ document.addEventListener("DOMContentLoaded", () => {
   applyFilter();
   renderChips();
 });
-
-// =========================================
-// MOBILE NEWS TICKER PUSH-OUT WITH HEADER/INDEX
-// =========================================
-(() => {
-  const ticker = document.querySelector(".news-ticker");
-  const header = document.querySelector(".header");
-  const sidebar = document.querySelector(".sidebar");
-  if (!ticker || !header || !sidebar) return;
-
-  const mq = window.matchMedia("(max-width: 767px)");
-  const updateTickerPush = () => {
-    if (!mq.matches || document.body.classList.contains("mobile-menu-open")) {
-      ticker.classList.remove("is-hidden");
-      header.classList.remove("is-hidden");
-      return;
-    }
-
-    const headerRect = header.getBoundingClientRect();
-    const sidebarRect = sidebar.getBoundingClientRect();
-    const isTouching = sidebarRect.top <= headerRect.bottom + 2;
-
-    if (isTouching) {
-      ticker.classList.add("is-hidden");
-      header.classList.add("is-hidden");
-    } else {
-      ticker.classList.remove("is-hidden");
-      header.classList.remove("is-hidden");
-    }
-  };
-
-  window.addEventListener("scroll", updateTickerPush, { passive: true });
-  window.addEventListener("resize", updateTickerPush);
-  updateTickerPush();
-})();

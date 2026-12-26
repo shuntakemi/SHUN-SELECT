@@ -1645,7 +1645,7 @@ body.search-is-open {
   }
 
   body.mobile-menu-open .mobile-menu-overlay {
-    top: var(--mobile-header-h, 64px);
+    top: 0;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -1654,16 +1654,16 @@ body.search-is-open {
 
   body.mobile-menu-open .sidebar {
     position: fixed !important;
-    top: var(--mobile-header-h, 64px) !important;
+    top: 0 !important;
     left: 0 !important;
     z-index: 2002 !important;
     display: flex !important;
     flex-direction: column !important;
     width: min(340px, 85vw) !important;
-    height: calc(100vh - var(--mobile-header-h, 64px)) !important;
-    height: calc(100dvh - var(--mobile-header-h, 64px)) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
     margin: 0 !important;
-    padding: 28px 28px 35px !important;
+    padding: 35px 28px !important;
     overflow: hidden !important;
     background: #fff !important;
     transform: translateX(0) !important;
@@ -1679,6 +1679,11 @@ body.search-is-open {
     padding: 0 !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
+  }
+
+  body.mobile-menu-open .sidebar-scroll .index-title,
+  body.mobile-menu-open .sidebar-scroll .index-nav {
+    display: none !important;
   }
 
   body.mobile-menu-open .sidebar-scroll .menu-title {
