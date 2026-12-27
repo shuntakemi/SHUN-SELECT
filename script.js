@@ -1835,3 +1835,4 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("load", fitSidebar);
   fitSidebar();
 });
+
