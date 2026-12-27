@@ -796,6 +796,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sleeveChecks = filterPanel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
   const wearTypeChecks = filterPanel.querySelectorAll('[data-filter-group="wear-type"] input[type="checkbox"]');
   const waistChecks = filterPanel.querySelectorAll('[data-filter-group="waist"] input[type="checkbox"]');
+  const saleChecks = filterPanel.querySelectorAll('[data-filter-group="sale"] input[type="checkbox"]');
   const colorChecks = filterPanel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minPrice = document.getElementById("min-price");
   const maxPrice = document.getElementById("max-price");
@@ -820,6 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedSleeves = Array.from(sleeveChecks).filter(check => check.checked).map(check => check.value);
     const selectedWearTypes = Array.from(wearTypeChecks).filter(check => check.checked).map(check => check.value);
     const selectedWaists = Array.from(waistChecks).filter(check => check.checked).map(check => check.value);
+    const selectedSales = Array.from(saleChecks).filter(check => check.checked).map(check => check.value);
     const selectedColors = Array.from(colorChecks).filter(check => check.checked).map(check => check.value);
 
     const min = minPrice && minPrice.value !== "" ? Number(minPrice.value) : 0;
@@ -843,10 +845,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const sleeveMatch = selectedSleeves.length === 0 || selectedSleeves.includes(sleeve);
       const wearTypeMatch = selectedWearTypes.length === 0 || selectedWearTypes.includes(wearType);
       const waistMatch = selectedWaists.length === 0 || selectedWaists.includes(card.dataset.waist || "");
+      const saleMatch = selectedSales.length === 0 || selectedSales.includes(card.dataset.sale || "");
       const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
       const priceMatch = Number.isFinite(price) && price >= min && price <= max;
       const stockMatch = !onlyInStock || inStock;
-      const show = genderMatch && brandMatch && categoryMatch && sleeveMatch && wearTypeMatch && waistMatch && colorMatch && priceMatch && stockMatch;
+      const show = genderMatch && brandMatch && categoryMatch && sleeveMatch && wearTypeMatch && waistMatch && saleMatch && colorMatch && priceMatch && stockMatch;
 
       card.classList.toggle("filter-hidden", !show);
       if (show) hits++;
@@ -884,6 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sleeveChecks.forEach(check => check.checked = false);
     wearTypeChecks.forEach(check => check.checked = false);
     waistChecks.forEach(check => check.checked = false);
+    saleChecks.forEach(check => check.checked = false);
     colorChecks.forEach(check => check.checked = false);
     if (minPrice) minPrice.value = "";
     if (maxPrice) maxPrice.value = "";
@@ -1834,5 +1838,168 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", fitSidebar);
   window.addEventListener("load", fitSidebar);
   fitSidebar();
+});
+
+/* =========================================
+   CART
+========================================= */
+// script.js はルートにあるので、どの階層のページからでも CART.html を指せる
+const CART_URL = new URL("CART.html", document.currentScript.src).href;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const KEY = "selectShopDemoCart";
+  const yen = n => `¥${n.toLocaleString("ja-JP")}`;
+  const read = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  };
+  const save = items => {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {}
+  };
+  const add = item => {
+    const items = read();
+    const same = items.find(i => i.id === item.id);
+    if (same) same.qty += 1;
+    else items.push({ ...item, qty: 1 });
+    save(items);
+  };
+
+  document.querySelectorAll('a[aria-label="Cart"]').forEach(a => { a.href = CART_URL; });
+
+  // 商品ページの「カートに追加」
+  const text = selector => document.querySelector(selector)?.textContent.trim() || "";
+  document.getElementById("pdp-add-cart")?.addEventListener("click", () => {
+    const name = text(".pdp-title") || text("h1");
+    const color = text("#pdp-color-label");
+    const size = text("#pdp-size-label");
+    add({
+      id: [location.pathname, color, size].join("|"),
+      name,
+      brand: text(".pdp-brand, .product-brand"),
+      price: Number(text(".pdp-price, .product-price").match(/[\d,]+/)?.[0].replace(/,/g, "")) || 0,
+      image: document.getElementById("pdp-main-img")?.src || "",
+      href: location.href,
+      option: [color, size].filter(Boolean).join(" / ")
+    });
+  });
+
+  // カートページ
+  const list = document.getElementById("cart-list");
+  if (!list) return;
+
+  const el = (tag, className, content) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  };
+
+  function render() {
+    const items = read();
+    list.replaceChildren();
+
+    items.forEach(item => {
+      const row = el("li", "cart-item");
+      const thumb = el("a", "cart-thumb");
+      thumb.href = item.href;
+      if (item.image) {
+        const img = el("img");
+        img.src = item.image;
+        img.alt = item.name;
+        thumb.appendChild(img);
+      }
+      const info = el("div", "cart-info");
+      info.append(el("p", "", item.brand), el("h2", "", item.name), el("p", "", item.option), el("p", "", yen(item.price)));
+
+      const actions = el("div", "cart-actions");
+      const button = (label, aria, change) => {
+        const b = el("button", "", label);
+        b.type = "button";
+        b.setAttribute("aria-label", `${item.name}${aria}`);
+        b.addEventListener("click", () => {
+          const next = read().map(i => i.id === item.id ? { ...i, qty: change(i.qty) } : i);
+          save(next.filter(i => i.qty > 0));
+          render();
+        });
+        return b;
+      };
+      const minus = button("−", "を1点減らす", q => q - 1);
+      minus.disabled = item.qty <= 1;
+      actions.append(minus, el("span", "", String(item.qty)), button("＋", "を1点増やす", q => q + 1), button("削除", "を削除", () => 0));
+      info.appendChild(actions);
+      row.append(thumb, info);
+      list.appendChild(row);
+    });
+
+    document.getElementById("cart-empty").hidden = items.length > 0;
+    document.getElementById("cart-summary").hidden = items.length === 0;
+    document.getElementById("cart-count").textContent = items.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("cart-total").textContent = yen(items.reduce((sum, i) => sum + i.price * i.qty, 0));
+  }
+
+  document.getElementById("cart-demo")?.addEventListener("click", () => {
+    add({ id: "demo", name: "PRODUCT NAME 01", brand: "BRAND NAME 01", price: 18000, image: "", href: "#", option: "ブラック / M" });
+    render();
+  });
+  document.getElementById("cart-checkout")?.addEventListener("click", () => {
+    document.getElementById("cart-note").textContent = "試作版のため、購入手続きはまだできません。";
+  });
+
+  render();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const links = Array.from(document.querySelectorAll(".feature-index-link"));
+  if (!links.length) return;
+
+  const targets = links
+    .map(link => {
+      const id = (link.getAttribute("href") || "").replace(/^#/, "");
+      const section = id ? document.getElementById(id) : null;
+      return section ? { id, link, section } : null;
+    })
+    .filter(Boolean);
+
+  const setActive = id => {
+    links.forEach(link => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+    );
+    targets.forEach(({ section }) => observer.observe(section));
+  }
+});
+
+/* =========================================
+   FEATURE PAGE LOGO -> PAGE TOP
+========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  if (!document.body.classList.contains("feature-page")) return;
+
+  const logoLink = document.querySelector(".feature-index-logo");
+  if (!logoLink) return;
+
+  logoLink.addEventListener("click", event => {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
 });
 
