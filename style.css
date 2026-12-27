@@ -3919,3 +3919,10 @@ body.auth-is-open {
     }
   }
 }
+
+/* PCは絞り込みが即時反映されるため、SEARCHボタンは不要 */
+@media screen and (min-width: 768px) {
+  #filter-search {
+    display: none;
+  }
+}

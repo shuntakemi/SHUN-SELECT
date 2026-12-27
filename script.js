@@ -795,12 +795,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryChecks = filterPanel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
   const sleeveChecks = filterPanel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
   const wearTypeChecks = filterPanel.querySelectorAll('[data-filter-group="wear-type"] input[type="checkbox"]');
+  const waistChecks = filterPanel.querySelectorAll('[data-filter-group="waist"] input[type="checkbox"]');
   const colorChecks = filterPanel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minPrice = document.getElementById("min-price");
   const maxPrice = document.getElementById("max-price");
   const stockOnly = document.getElementById("stock-only");
   const clearButton = document.getElementById("filter-clear");
   const searchButton = document.getElementById("filter-search");
+  const itemCount = document.getElementById("man-result-count");
   const resultCount = document.getElementById("result-count");
   const emptyMessage = document.querySelector(".man-filter-result-empty");
   const mobileTrigger = document.querySelector(".man-filter-trigger");
@@ -817,6 +819,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(check => check.value);
     const selectedSleeves = Array.from(sleeveChecks).filter(check => check.checked).map(check => check.value);
     const selectedWearTypes = Array.from(wearTypeChecks).filter(check => check.checked).map(check => check.value);
+    const selectedWaists = Array.from(waistChecks).filter(check => check.checked).map(check => check.value);
     const selectedColors = Array.from(colorChecks).filter(check => check.checked).map(check => check.value);
 
     const min = minPrice && minPrice.value !== "" ? Number(minPrice.value) : 0;
@@ -839,18 +842,35 @@ document.addEventListener("DOMContentLoaded", () => {
       const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(category);
       const sleeveMatch = selectedSleeves.length === 0 || selectedSleeves.includes(sleeve);
       const wearTypeMatch = selectedWearTypes.length === 0 || selectedWearTypes.includes(wearType);
+      const waistMatch = selectedWaists.length === 0 || selectedWaists.includes(card.dataset.waist || "");
       const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
       const priceMatch = Number.isFinite(price) && price >= min && price <= max;
       const stockMatch = !onlyInStock || inStock;
-      const show = genderMatch && brandMatch && categoryMatch && sleeveMatch && wearTypeMatch && colorMatch && priceMatch && stockMatch;
+      const show = genderMatch && brandMatch && categoryMatch && sleeveMatch && wearTypeMatch && waistMatch && colorMatch && priceMatch && stockMatch;
 
       card.classList.toggle("filter-hidden", !show);
       if (show) hits++;
     });
 
+    if (itemCount) itemCount.textContent = `${hits} ITEMS`;
     if (resultCount) resultCount.textContent = String(hits);
+    if (searchButton) searchButton.textContent = `${hits}件を表示`;
     if (emptyMessage) emptyMessage.hidden = hits !== 0;
   }
+
+  // チェックを変えたら即時反映（チップの「×」もここを通る）
+  filterPanel.querySelectorAll('input[type="checkbox"]').forEach(check => {
+    check.addEventListener("change", applyFilters);
+  });
+
+  // 価格は入力が止まってから反映（入力途中で一覧がちらつかないように）
+  let priceTimer;
+  [minPrice, maxPrice].forEach(input => {
+    input?.addEventListener("input", () => {
+      clearTimeout(priceTimer);
+      priceTimer = setTimeout(applyFilters, 400);
+    });
+  });
 
   searchButton?.addEventListener("click", () => {
     applyFilters();
@@ -863,10 +883,12 @@ document.addEventListener("DOMContentLoaded", () => {
     categoryChecks.forEach(check => check.checked = false);
     sleeveChecks.forEach(check => check.checked = false);
     wearTypeChecks.forEach(check => check.checked = false);
+    waistChecks.forEach(check => check.checked = false);
     colorChecks.forEach(check => check.checked = false);
     if (minPrice) minPrice.value = "";
     if (maxPrice) maxPrice.value = "";
     if (stockOnly) stockOnly.checked = false;
+    applyFilters();
   });
 
   const openFilterSheet = event => {
@@ -902,6 +924,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const categories = panel.querySelectorAll('[data-filter-group="category"] input[type="checkbox"]');
   const sleeves = panel.querySelectorAll('[data-filter-group="sleeve"] input[type="checkbox"]');
   const wearTypes = panel.querySelectorAll('[data-filter-group="wear-type"] input[type="checkbox"]');
+  const waists = panel.querySelectorAll('[data-filter-group="waist"] input[type="checkbox"]');
   const colors = panel.querySelectorAll('[data-filter-group="color"] input[type="checkbox"]');
   const minInput = document.getElementById("min-price");
   const maxInput = document.getElementById("max-price");
@@ -969,6 +992,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     });
+    waists.forEach(input => {
+      if (input.checked) {
+        addChip(input.value, () => {
+          input.checked = false;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          renderChips();
+        });
+      }
+    });
     colors.forEach(input => {
       if (input.checked) {
         addChip(input.value, () => {
@@ -1003,6 +1035,7 @@ document.addEventListener("DOMContentLoaded", () => {
   categories.forEach(input => input.addEventListener("change", renderChips));
   sleeves.forEach(input => input.addEventListener("change", renderChips));
   wearTypes.forEach(input => input.addEventListener("change", renderChips));
+  waists.forEach(input => input.addEventListener("change", renderChips));
   colors.forEach(input => input.addEventListener("change", renderChips));
   minInput?.addEventListener("input", renderChips);
   maxInput?.addEventListener("input", renderChips);
